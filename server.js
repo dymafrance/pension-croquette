@@ -1,13 +1,15 @@
 // Le serveur du site de la Pension Croquette : les pages, et une petite API pour les données.
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { lire, ecrire, aujourdhui, ajouterJours, nouvelId } from './serveur/donnees.js';
-import { ouvrir, repondre } from './serveur/support.js';
+import { ouvrir, repondre, joindre } from './serveur/support.js';
 
 const racine = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-app.use(express.json({ limit: '2mb' }));
+// 15 Mo : assez pour une photo de téléphone envoyée dans la bulle (encodée, elle grossit d'un tiers).
+app.use(express.json({ limit: '15mb' }));
 app.use(express.static(path.join(racine, 'public'), { extensions: ['html'] }));
 // Les documents de la pension (règlement, tarifs, foire aux questions), lisibles par tous.
 app.use('/documents', express.static(path.join(racine, 'documents')));
@@ -183,6 +185,19 @@ app.post('/api/support', async (req, res) => {
   const { conversation, message } = req.body;
   if (!message?.trim()) return res.status(400).json({ erreur: 'Message vide' });
   res.json(await repondre({ conversation, message: message.trim() }));
+});
+
+// Une photo ou un PDF envoyé dans la bulle : enregistré dans donnees/fichiers/, puis confié à joindre().
+const TYPES_ACCEPTES = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'application/pdf': '.pdf' };
+app.post('/api/support/fichier', async (req, res) => {
+  const { conversation, nom, type, contenu } = req.body;
+  if (!TYPES_ACCEPTES[type] || !contenu) return res.status(400).json({ erreur: 'Envoyez une photo (JPG, PNG, WebP) ou un PDF.' });
+  const dossier = path.join(racine, 'donnees', 'fichiers');
+  fs.mkdirSync(dossier, { recursive: true });
+  const propre = String(nom || 'fichier').replace(/\.[^.]*$/, '').replace(/[^\p{L}\p{N}_-]+/gu, '-').slice(0, 60);
+  const chemin = path.join(dossier, `${nouvelId('f')}-${propre}${TYPES_ACCEPTES[type]}`);
+  fs.writeFileSync(chemin, Buffer.from(contenu, 'base64'));
+  res.json(await joindre({ conversation, fichier: { nom: nom || path.basename(chemin), type, chemin } }));
 });
 
 const port = Number(process.env.PORT) || 3000;

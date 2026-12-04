@@ -32,7 +32,7 @@ Tout passe par `server.js`. Ce sont les routes que les outils de Croquette pourr
 | `GET /api/presents` | pensionnaires présents aujourd'hui, avec les notes du jour |
 | `GET /api/notes?date=…`, `POST /api/notes` | notes de l'équipe sur la journée d'un pensionnaire |
 | `GET /api/nouvelles`, `/api/conversations`, `/api/accords` | listes vides au départ, remplies par Croquette au fil de la formation |
-| `POST /api/support/ouverture`, `POST /api/support` | la bulle « Une question ? » (voir [brancher-croquette.md](brancher-croquette.md)) |
+| `POST /api/support/ouverture`, `POST /api/support`, `POST /api/support/fichier` | la bulle « Une question ? » : ouverture, message, photo ou PDF (voir [brancher-croquette.md](brancher-croquette.md)) |
 
 ## Règles du projet
 

@@ -48,11 +48,19 @@
     { "id": "s-sushi", "animal": "sushi", "debut": 2, "nuits": 12, "statut": "confirmé" }
   ],
   "notes": [
-    { "id": "n-biscotte", "animal": "biscotte", "jour": 0, "auteur": "Léa", "texte": "A couru après sa balle rouge tout l'après-midi, puis longue sieste au soleil devant le chalet.", "photo": "/images/photos/biscotte.jpg" },
-    { "id": "n-pistache", "animal": "pistache", "jour": 0, "auteur": "Malik", "texte": "Toujours un peu timide : il reste dans son panier et a peu mangé ce midi. Il ronronne quand Léa vient le voir.", "photo": "/images/photos/pistache.jpg" },
-    { "id": "n-oscar", "animal": "oscar", "jour": 0, "auteur": "Malik", "texte": "Meilleur copain de Noisette. Grande partie de cache-cache autour des massifs.", "photo": null },
+    { "id": "n-noisette-3", "animal": "noisette", "jour": -3, "auteur": "Malik", "texte": "Arrivée en fin d'après-midi, un peu fatiguée par la route. Elle s'est couchée tôt dans son panier.", "photo": null },
+    { "id": "n-noisette-2", "animal": "noisette", "jour": -2, "auteur": "Léa", "texte": "Promenade tranquille le matin. Elle adore qu'on lui gratte le menton.", "photo": null },
+    { "id": "n-pistache-2", "animal": "pistache", "jour": -2, "auteur": "Léa", "texte": "Arrivé ce matin. Il s'est caché sous son plaid toute la journée et n'a pas touché à sa gamelle ce soir.", "photo": null },
+    { "id": "n-biscotte-1", "animal": "biscotte", "jour": -1, "auteur": "Malik", "texte": "Arrivée ce matin, toute excitée. Elle a fait au moins dix fois le tour du jardin et s'est déjà fait une copine : Noisette.", "photo": null },
+    { "id": "n-pistache-1", "animal": "pistache", "jour": -1, "auteur": "Malik", "texte": "Quelques croquettes mangées pendant la nuit. Toujours caché, mais il sort la tête quand on lui parle doucement.", "photo": null },
+    { "id": "n-oscar-1", "animal": "oscar", "jour": -1, "auteur": "Léa", "texte": "Arrivé avec Caramel. Très calme, il a passé l'après-midi allongé à l'ombre à regarder les autres jouer.", "photo": null },
+    { "id": "n-caramel-1", "animal": "caramel", "jour": -1, "auteur": "Léa", "texte": "A exploré la maison des chats de fond en comble, puis s'est installé sur le rebord de la fenêtre.", "photo": null },
+    { "id": "n-noisette-1", "animal": "noisette", "jour": -1, "auteur": "Malik", "texte": "A rencontré Biscotte et Oscar. C'est la plus petite, mais c'est elle qui mène le jeu.", "photo": null },
+    { "id": "n-biscotte", "animal": "biscotte", "jour": 0, "auteur": "Léa", "texte": "A couru après sa balle rouge tout l'après-midi, puis longue sieste au soleil devant le chalet.", "photo": "/images/notes/biscotte.jpg" },
+    { "id": "n-pistache", "animal": "pistache", "jour": 0, "auteur": "Malik", "texte": "Toujours un peu timide : il reste dans son panier et a peu mangé ce midi. Il ronronne quand Léa vient le voir.", "photo": "/images/notes/pistache.jpg" },
+    { "id": "n-oscar", "animal": "oscar", "jour": 0, "auteur": "Malik", "texte": "Meilleur copain de Noisette. Grande partie de cache-cache autour des massifs.", "photo": "/images/notes/oscar-noisette.jpg" },
     { "id": "n-caramel", "animal": "caramel", "jour": 0, "auteur": "Léa", "texte": "A passé la journée perché sur la barrière à surveiller les chiens.", "photo": null },
-    { "id": "n-noisette", "animal": "noisette", "jour": 0, "auteur": "Léa", "texte": "Petite promenade tranquille le matin, puis câlins sur le canapé de l'accueil.", "photo": null }
+    { "id": "n-noisette", "animal": "noisette", "jour": 0, "auteur": "Léa", "texte": "Partie de cache-cache avec Oscar autour des massifs, puis câlins sur le canapé de l'accueil.", "photo": "/images/notes/oscar-noisette.jpg" }
   ],
   "nouvelles": [],
   "conversations": [],

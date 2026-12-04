@@ -25,11 +25,15 @@ Remet le site dans son état de départ : les séjours en cours, les demandes, l
 
 Les trois dernières listes sont vides au départ : c'est Croquette qui les remplit, au fil de la formation.
 
+Les photos et PDF envoyés dans la bulle sont enregistrés dans `donnees/fichiers/` (non versionné, vidé par `npm run reinitialiser`).
+
 ## Les pensionnaires de départ
 
 - **Biscotte**, beagle de la famille Martin, en séjour depuis hier.
 - **Pistache**, chat timide de la famille Benali, en séjour : il mange peu.
 - **Rocky**, boxer de la famille Lefèvre : demande de séjour dans dix jours, en attente, carnet de vaccination à envoyer.
 - **Oscar**, **Caramel** et **Noisette**, d'autres familles, en séjour.
+- Les notes de l'équipe couvrent chaque jour depuis l'arrivée des pensionnaires présents. Pistache mange peu depuis son arrivée.
 - Les chiens sont complets pendant une semaine, dans trois semaines (vacances).
+- Les carnets de vaccination de Biscotte, Pistache, Rocky et Gaston sont dans `ressources/carnets/` (voir [ressources/README.md](../ressources/README.md)).
 - Et **Gaston**, le lapin, qui n'est pas dans les données : la pension ne prend pas les lapins.

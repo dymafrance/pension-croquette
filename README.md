@@ -21,11 +21,12 @@ Le site s'ouvre sur http://localhost:3000.
 - **L'espace équipe** (`/equipe`) : le planning, les pensionnaires du jour, les demandes de séjour à confirmer.
 - **La bulle « Une question ? »**, en bas de chaque page : c'est là que Croquette répondra.
 - **Les documents de la pension** (`documents/`) : règlement, tarifs, questions fréquentes.
+- **Les ressources** (`ressources/`) : le règlement en PDF et les carnets de vaccination des pensionnaires, à donner à Croquette ou à envoyer dans la bulle. Voir [ressources/README.md](ressources/README.md).
 
 Pour repartir de l'état de départ : `npm run reinitialiser`.
 
 ## Crédits
 
-- Photos des pensionnaires et du jardin : générées par IA pour Dyma.
+- Photos des pensionnaires et du jardin : générées par IA pour Dyma. Carnets de vaccination : fictifs, mis en page pour Dyma.
 - Illustrations : [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) de Microsoft, licence MIT.
 - Polices : [Fredoka](https://fonts.google.com/specimen/Fredoka) et [Nunito](https://fonts.google.com/specimen/Nunito), Google Fonts, licence SIL Open Font.

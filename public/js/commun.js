@@ -82,6 +82,9 @@ function bulle() {
     </div>
     <div class="bulle-messages"></div>
     <form class="bulle-saisie">
+      <label class="bulle-joindre" title="Envoyer une photo ou un PDF (le carnet de vaccination, par exemple)">
+        <input type="file" name="fichier" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>📎
+      </label>
       <input name="message" placeholder="Écrivez votre message…" autocomplete="off">
       <button type="submit" aria-label="Envoyer">➤</button>
     </form>`;
@@ -111,17 +114,12 @@ function bulle() {
   bouton.addEventListener('click', basculer);
   fenetre.querySelector('.bulle-tete button').addEventListener('click', basculer);
 
-  fenetre.querySelector('form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const champ = e.target.message;
-    const message = champ.value.trim();
-    if (!message) return;
-    champ.value = '';
-    ajouter(message, 'famille');
+  // Envoie au serveur, attend la réponse de la pension et l'affiche.
+  async function envoyer(chemin, corps) {
     const attente = ajouter('…', 'pension attente');
     try {
       await ouverture;
-      const reponse = await api('/api/support', { method: 'POST', body: { conversation, message } });
+      const reponse = await api(chemin, { method: 'POST', body: { conversation, ...corps } });
       conversation = reponse.conversation;
       attente.remove();
       ajouter(reponse.reponse, 'pension');
@@ -129,6 +127,33 @@ function bulle() {
       attente.remove();
       ajouter("Oups, le message n'est pas passé. Réessayez dans un instant.", 'pension');
     }
+  }
+
+  fenetre.querySelector('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const champ = e.target.message;
+    const message = champ.value.trim();
+    if (!message) return;
+    champ.value = '';
+    ajouter(message, 'famille');
+    envoyer('/api/support', { message });
+  });
+
+  // Une photo ou un PDF : affiché dans la conversation, puis envoyé au serveur (voir joindre() dans serveur/support.js).
+  fenetre.querySelector('input[type=file]').addEventListener('change', (e) => {
+    const fichier = e.target.files[0];
+    e.target.value = '';
+    if (!fichier) return;
+    if (fichier.size > 10 * 1024 * 1024) return ajouter('Ce fichier est trop lourd (10 Mo au plus).', 'pension');
+    const lecteur = new FileReader();
+    lecteur.onload = () => {
+      const bulle = ajouter('', 'famille fichier');
+      if (fichier.type.startsWith('image/')) bulle.innerHTML = `<img src="${lecteur.result}" alt="">`;
+      else bulle.textContent = `📄 ${fichier.name}`;
+      messages.scrollTop = messages.scrollHeight;
+      envoyer('/api/support/fichier', { nom: fichier.name, type: fichier.type, contenu: lecteur.result.split(',')[1] });
+    };
+    lecteur.readAsDataURL(fichier);
   });
 }
 

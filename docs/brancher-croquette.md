@@ -4,18 +4,21 @@ Croquette est un agent créé dans la Claude Console (Managed Agents). Le site l
 
 ## Où se branche l'agent
 
-Uniquement dans `serveur/support.js`, qui exporte deux fonctions déjà appelées par le site :
+Uniquement dans `serveur/support.js`, qui exporte trois fonctions déjà appelées par le site :
 
 | Fonction | Appelée quand | Doit renvoyer |
 | --- | --- | --- |
 | `ouvrir()` | une famille ouvre la bulle, avant son premier message | `{ branche, conversation }` |
 | `repondre({ conversation, message })` | à chaque message de la famille | `{ branche, conversation, reponse }` |
+| `joindre({ conversation, fichier })` | la famille envoie une photo ou un PDF avec le trombone (le carnet de vaccination, par exemple) ; `fichier` = `{ nom, type, chemin }`, le fichier est déjà enregistré dans `donnees/fichiers/` | `{ branche, conversation, reponse }` |
 
 - `conversation` est un identifiant que le site garde dans la page et renvoie à chaque message. Avec Managed Agents, c'est l'identifiant de la **session**.
 - `reponse` est le texte affiché dans la bulle.
 - `branche` vaut `true` dès que l'agent répond.
 
-Les routes `POST /api/support/ouverture` et `POST /api/support` (dans `server.js`) et la bulle (`public/js/commun.js`) n'ont pas à changer.
+Les routes `POST /api/support/ouverture`, `POST /api/support` et `POST /api/support/fichier` (dans `server.js`) et la bulle (`public/js/commun.js`) n'ont pas à changer.
+
+Pour un fichier, `joindre()` l'ajoute à la session en cours (la documentation de Managed Agents, page Files, explique comment ajouter un fichier à une session), puis demande à Croquette de le lire.
 
 ## Comment faire
 
@@ -46,5 +49,6 @@ Quand Croquette doit lire ou modifier les données du site (places libres, rése
 - Démarrage rapide : https://platform.claude.com/docs/en/managed-agents/quickstart
 - Sessions : https://platform.claude.com/docs/en/managed-agents/sessions
 - Événements et streaming : https://platform.claude.com/docs/en/managed-agents/events-and-streaming
+- Fichiers : https://platform.claude.com/docs/en/managed-agents/files
 - Outils : https://platform.claude.com/docs/en/managed-agents/tools
 - Permissions : https://platform.claude.com/docs/en/managed-agents/permission-policies

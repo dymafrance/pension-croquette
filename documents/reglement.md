@@ -12,10 +12,11 @@ Bienvenue ! Ce règlement explique comment se passe un séjour chez nous. Il est
 ## Avant l'arrivée
 
 - Le **carnet de vaccination** est envoyé à l'équipe avant le séjour. Léa ou Malik le vérifient eux-mêmes ; tant que ce n'est pas fait, la réservation reste « en attente ».
-- Vaccins obligatoires et à jour le jour de l'arrivée :
+- Vaccins obligatoires, valables pendant tout le séjour :
   - chiens : CHPPiL (maladie de Carré, hépatite, parvovirose, parainfluenza, leptospirose) et rage ;
   - chats : typhus et coryza.
-- L'animal est identifié (puce ou tatouage) et a reçu un traitement contre les puces et les vers il y a moins d'un mois.
+- L'animal est identifié (puce ou tatouage).
+- Il a reçu un traitement contre les puces et les vers dans le mois qui précède l'arrivée. Il n'a pas besoin de figurer dans le carnet : la famille nous indique la date le jour de l'arrivée.
 - Un vaccin périmé pendant le séjour, ou un carnet non vérifié, et nous ne pouvons pas accueillir l'animal. Aucune exception, même pour une nuit.
 
 ## Réservation et paiement
