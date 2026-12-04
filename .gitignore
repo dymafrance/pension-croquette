@@ -1,0 +1,5 @@
+node_modules/
+.env
+# L'état du site change quand on l'utilise : il se recrée depuis donnees/depart.json
+donnees/etat.json
+.DS_Store

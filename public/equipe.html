@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace équipe · Pension Croquette</title>
+  <link rel="icon" href="/images/emoji/paw_prints.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="equipe" data-bulle="non">
+  <header id="entete" class="entete"></header>
+
+  <main class="conteneur">
+    <section class="section">
+      <h1>Bonjour <span class="feutre">Léa et Malik</span> !</h1>
+      <p class="discret" id="resume"></p>
+
+      <div class="tableau-bord">
+        <article class="carte large">
+          <div class="titre-section"><img src="/images/emoji/spiral_calendar.png" alt=""><h2>Les deux prochaines semaines</h2></div>
+          <div class="planning-defile"><table class="planning" id="planning"></table></div>
+        </article>
+
+        <article class="carte">
+          <div class="titre-section"><img src="/images/emoji/house.png" alt=""><h2>Au jardin aujourd'hui</h2></div>
+          <div id="presents"></div>
+        </article>
+
+        <article class="carte">
+          <div class="titre-section"><img src="/images/emoji/envelope.png" alt=""><h2>Demandes de séjour</h2></div>
+          <div id="demandes"></div>
+        </article>
+
+        <article class="carte menthe">
+          <div class="titre-section"><img src="/images/emoji/camera_with_flash.png" alt=""><h2>Les notes du jour</h2></div>
+          <p class="petit discret">Elles servent à écrire les nouvelles du soir des familles.</p>
+          <form class="formulaire" id="note">
+            <div class="rangee">
+              <label>Pensionnaire <select name="animal" id="choix-present"></select></label>
+              <label>Par <select name="auteur"><option>Léa</option><option>Malik</option></select></label>
+            </div>
+            <label>Ce qu'il a fait aujourd'hui <textarea name="texte" placeholder="Jeux, repas, siestes, copains…"></textarea></label>
+            <div><button class="bouton menthe petit" type="submit">Ajouter la note</button></div>
+          </form>
+        </article>
+
+        <article class="carte">
+          <div class="titre-section"><img src="/images/emoji/speech_balloon.png" alt=""><h2>Conversations</h2></div>
+          <div id="conversations"></div>
+          <div class="titre-section" style="margin-top: 22px"><img src="/images/emoji/handshake.png" alt=""><h2>Demandes d'accord</h2></div>
+          <div id="accords"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pied" class="pied"></footer>
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/equipe.js"></script>
+</body>
+</html>

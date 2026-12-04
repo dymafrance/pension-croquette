@@ -1,0 +1,60 @@
+{
+  "pension": {
+    "nom": "Pension Croquette",
+    "telephone": "01 99 00 12 34",
+    "equipe": ["Léa", "Malik"],
+    "capacite": { "chien": 8, "chat": 6 },
+    "horaires": "Arrivées et départs du lundi au samedi, de 9 h à 12 h et de 16 h à 19 h"
+  },
+  "familles": [
+    { "id": "martin", "nom": "Famille Martin", "contact": "Claire Martin", "email": "claire.martin@example.com" },
+    { "id": "benali", "nom": "Famille Benali", "contact": "Yasmine Benali", "email": "yasmine.benali@example.com" },
+    { "id": "lefevre", "nom": "Famille Lefèvre", "contact": "Thomas Lefèvre", "email": "thomas.lefevre@example.com" },
+    { "id": "garnier", "nom": "Famille Garnier", "contact": "Sophie Garnier", "email": "sophie.garnier@example.com" },
+    { "id": "roux", "nom": "Famille Roux", "contact": "Hugo Roux", "email": "hugo.roux@example.com" },
+    { "id": "autres", "nom": "Autres familles", "contact": "", "email": "", "cachee": true }
+  ],
+  "animaux": [
+    { "id": "biscotte", "nom": "Biscotte", "espece": "chien", "race": "Beagle", "age": 3, "sexe": "femelle", "poids": 12, "famille": "martin", "photo": "/images/photos/biscotte.jpg", "carnet": "vérifié", "presentation": "La plus gourmande du jardin. Ne lâche jamais sa balle rouge." },
+    { "id": "pistache", "nom": "Pistache", "espece": "chat", "race": "Européen gris et blanc", "age": 5, "sexe": "mâle", "poids": 5, "famille": "benali", "photo": "/images/photos/pistache.jpg", "carnet": "vérifié", "presentation": "Timide les premiers jours, puis le roi du panier." },
+    { "id": "rocky", "nom": "Rocky", "espece": "chien", "race": "Boxer", "age": 4, "sexe": "mâle", "poids": 30, "famille": "lefevre", "photo": "/images/photos/rocky.jpg", "carnet": "à envoyer", "presentation": "Un champion de la corde à tirer, toujours partant." },
+    { "id": "oscar", "nom": "Oscar", "espece": "chien", "race": "Golden retriever", "age": 6, "sexe": "mâle", "poids": 32, "famille": "garnier", "photo": null, "carnet": "vérifié", "presentation": "Le grand frère de tout le jardin." },
+    { "id": "caramel", "nom": "Caramel", "espece": "chat", "race": "Chat roux", "age": 2, "sexe": "mâle", "poids": 4, "famille": "garnier", "photo": null, "carnet": "vérifié", "presentation": "Surveille les chiens depuis la barrière." },
+    { "id": "noisette", "nom": "Noisette", "espece": "chien", "race": "Teckel", "age": 8, "sexe": "femelle", "poids": 7, "famille": "roux", "photo": null, "carnet": "vérifié", "presentation": "Petite mais cheffe de la sieste." },
+    { "id": "filou", "nom": "Filou", "espece": "chien", "race": "Border collie", "age": 2, "sexe": "mâle", "poids": 18, "famille": "autres", "photo": null, "carnet": "vérifié" },
+    { "id": "praline", "nom": "Praline", "espece": "chien", "race": "Caniche", "age": 7, "sexe": "femelle", "poids": 9, "famille": "autres", "photo": null, "carnet": "vérifié" },
+    { "id": "ulysse", "nom": "Ulysse", "espece": "chien", "race": "Berger australien", "age": 5, "sexe": "mâle", "poids": 24, "famille": "autres", "photo": null, "carnet": "vérifié" },
+    { "id": "moka", "nom": "Moka", "espece": "chien", "race": "Labrador", "age": 3, "sexe": "femelle", "poids": 28, "famille": "autres", "photo": null, "carnet": "vérifié" },
+    { "id": "pepper", "nom": "Pepper", "espece": "chien", "race": "Jack russell", "age": 4, "sexe": "mâle", "poids": 7, "famille": "autres", "photo": null, "carnet": "vérifié" },
+    { "id": "tango", "nom": "Tango", "espece": "chien", "race": "Cocker", "age": 6, "sexe": "mâle", "poids": 14, "famille": "autres", "photo": null, "carnet": "vérifié" },
+    { "id": "sushi", "nom": "Sushi", "espece": "chat", "race": "Siamois", "age": 9, "sexe": "femelle", "poids": 4, "famille": "autres", "photo": null, "carnet": "vérifié" }
+  ],
+  "sejours": [
+    { "id": "s-biscotte-ancien", "animal": "biscotte", "debut": -75, "nuits": 7, "statut": "terminé" },
+    { "id": "s-biscotte", "animal": "biscotte", "debut": -1, "nuits": 7, "statut": "confirmé" },
+    { "id": "s-pistache", "animal": "pistache", "debut": -2, "nuits": 9, "statut": "confirmé" },
+    { "id": "s-oscar", "animal": "oscar", "debut": -1, "nuits": 5, "statut": "confirmé" },
+    { "id": "s-caramel", "animal": "caramel", "debut": -1, "nuits": 5, "statut": "confirmé" },
+    { "id": "s-noisette", "animal": "noisette", "debut": -3, "nuits": 6, "statut": "confirmé" },
+    { "id": "s-rocky", "animal": "rocky", "debut": 10, "nuits": 4, "statut": "en attente" },
+    { "id": "s-filou", "animal": "filou", "debut": 18, "nuits": 9, "statut": "confirmé" },
+    { "id": "s-praline", "animal": "praline", "debut": 19, "nuits": 8, "statut": "confirmé" },
+    { "id": "s-ulysse", "animal": "ulysse", "debut": 18, "nuits": 10, "statut": "confirmé" },
+    { "id": "s-moka", "animal": "moka", "debut": 20, "nuits": 7, "statut": "confirmé" },
+    { "id": "s-pepper", "animal": "pepper", "debut": 19, "nuits": 9, "statut": "confirmé" },
+    { "id": "s-tango", "animal": "tango", "debut": 20, "nuits": 8, "statut": "confirmé" },
+    { "id": "s-oscar-fetes", "animal": "oscar", "debut": 20, "nuits": 7, "statut": "confirmé" },
+    { "id": "s-noisette-fetes", "animal": "noisette", "debut": 19, "nuits": 8, "statut": "confirmé" },
+    { "id": "s-sushi", "animal": "sushi", "debut": 2, "nuits": 12, "statut": "confirmé" }
+  ],
+  "notes": [
+    { "id": "n-biscotte", "animal": "biscotte", "jour": 0, "auteur": "Léa", "texte": "A couru après sa balle rouge tout l'après-midi, puis longue sieste au soleil devant le chalet.", "photo": "/images/photos/biscotte.jpg" },
+    { "id": "n-pistache", "animal": "pistache", "jour": 0, "auteur": "Malik", "texte": "Toujours un peu timide : il reste dans son panier et a peu mangé ce midi. Il ronronne quand Léa vient le voir.", "photo": "/images/photos/pistache.jpg" },
+    { "id": "n-oscar", "animal": "oscar", "jour": 0, "auteur": "Malik", "texte": "Meilleur copain de Noisette. Grande partie de cache-cache autour des massifs.", "photo": null },
+    { "id": "n-caramel", "animal": "caramel", "jour": 0, "auteur": "Léa", "texte": "A passé la journée perché sur la barrière à surveiller les chiens.", "photo": null },
+    { "id": "n-noisette", "animal": "noisette", "jour": 0, "auteur": "Léa", "texte": "Petite promenade tranquille le matin, puis câlins sur le canapé de l'accueil.", "photo": null }
+  ],
+  "nouvelles": [],
+  "conversations": [],
+  "accords": []
+}

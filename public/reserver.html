@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réserver · Pension Croquette</title>
+  <link rel="icon" href="/images/emoji/paw_prints.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="entete" class="entete"></header>
+
+  <main class="conteneur">
+    <section class="section">
+      <span class="puce info">🐾 Réponse de l'équipe dans la journée</span>
+      <h1>Réserver un <span class="feutre">séjour</span></h1>
+      <p class="chapeau discret">Vérifiez les places, envoyez votre demande : Léa ou Malik la confirment, puis vous recevez la demande d'acompte.</p>
+
+      <form class="carte formulaire" id="reservation">
+        <div class="rangee">
+          <label>Vous êtes
+            <select name="famille" id="famille"><option value="">Une nouvelle famille</option></select>
+          </label>
+          <label id="champ-contact">Votre nom
+            <input name="contact" placeholder="Prénom Nom">
+          </label>
+          <label id="champ-email">Votre e-mail
+            <input name="email" type="email" placeholder="vous@exemple.fr">
+          </label>
+        </div>
+        <div class="rangee">
+          <label>Votre compagnon
+            <select name="animal" id="animal"><option value="">Un nouveau pensionnaire</option></select>
+          </label>
+          <label class="nouvel-animal">Son nom
+            <input name="nom" placeholder="Biscotte, Pistache…">
+          </label>
+          <label class="nouvel-animal">C'est
+            <select name="espece"><option value="chien">un chien</option><option value="chat">un chat</option></select>
+          </label>
+          <label class="nouvel-animal">Sa race
+            <input name="race" placeholder="Beagle, Européen…">
+          </label>
+        </div>
+        <div class="rangee">
+          <label>Arrivée <input name="du" type="date" required></label>
+          <label>Départ <input name="au" type="date" required></label>
+        </div>
+        <label>Un message pour l'équipe (facultatif)
+          <textarea name="message" placeholder="Ses habitudes, ses jouets, ses petites manies…"></textarea>
+        </label>
+        <div class="message-retour" id="retour"></div>
+        <div class="actions">
+          <button type="button" class="bouton doux" id="verifier">Vérifier les places</button>
+          <button type="submit" class="bouton">Envoyer ma demande</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer id="pied" class="pied"></footer>
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/reserver.js"></script>
+</body>
+</html>

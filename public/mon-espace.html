@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon espace · Pension Croquette</title>
+  <link rel="icon" href="/images/emoji/paw_prints.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="entete" class="entete"></header>
+
+  <main class="conteneur">
+    <section class="section">
+      <h1>Mon <span class="feutre">espace</span></h1>
+      <div class="choix-famille">
+        <label for="famille">Je suis</label>
+        <select id="famille"></select>
+        <span class="petit discret">Pas de mot de passe : c'est un site de démonstration.</span>
+      </div>
+
+      <div class="titre-section"><img src="/images/emoji/paw_prints.png" alt=""><h2>Mes compagnons</h2></div>
+      <div class="grille compagnons" id="animaux"></div>
+    </section>
+
+    <section class="section grille">
+      <article class="carte">
+        <div class="titre-section"><img src="/images/emoji/spiral_calendar.png" alt=""><h2>Mes séjours</h2></div>
+        <div id="sejours"></div>
+      </article>
+      <article class="carte menthe">
+        <div class="titre-section"><img src="/images/emoji/crescent_moon.png" alt=""><h2>Les nouvelles du soir</h2></div>
+        <div id="nouvelles"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer id="pied" class="pied"></footer>
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/mon-espace.js"></script>
+</body>
+</html>

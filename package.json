@@ -1,0 +1,18 @@
+{
+  "name": "pension-croquette",
+  "version": "1.0.0",
+  "description": "Le site de la Pension Croquette, une pension fictive pour chiens et chats (formation Dyma « La plateforme Claude »)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "reinitialiser": "node scripts/reinitialiser.js"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,260 @@
+/* Pension Croquette : un style doux, arrondi et joyeux. */
+
+:root {
+  --creme: #fff7ec;
+  --papier: #ffffff;
+  --peche: #ffe0cc;
+  --peche-fonce: #ffb98f;
+  --orange: #f2733b;
+  --orange-fonce: #d65a22;
+  --menthe: #d4f2e4;
+  --menthe-fonce: #23906b;
+  --rose: #ffd8e1;
+  --jaune: #ffe58f;
+  --rouge: #e5484d;
+  --encre: #3a2a22;
+  --encre-douce: #7a6358;
+  --bord: #f1dccb;
+  --ombre: 0 5px 0 rgba(58, 42, 34, 0.08), 0 16px 34px rgba(58, 42, 34, 0.08);
+  --rayon: 28px;
+  --titres: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --texte: 'Nunito', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--texte);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--encre);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255, 185, 143, 0.28) 0 120px, transparent 121px),
+    radial-gradient(circle at 92% 30%, rgba(212, 242, 228, 0.9) 0 160px, transparent 161px),
+    radial-gradient(rgba(242, 115, 59, 0.09) 1.5px, transparent 1.5px) 0 0 / 26px 26px,
+    var(--creme);
+  min-height: 100vh;
+}
+
+h1, h2, h3 { font-family: var(--titres); font-weight: 600; line-height: 1.15; margin: 0 0 0.4em; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1em; }
+a { color: var(--orange-fonce); }
+img { max-width: 100%; display: block; }
+
+.conteneur { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.section { padding: 56px 0; }
+.centre { text-align: center; }
+.discret { color: var(--encre-douce); }
+.petit { font-size: 0.9rem; }
+
+/* Surlignage façon feutre */
+.feutre {
+  background: linear-gradient(transparent 58%, var(--jaune) 58% 92%, transparent 92%);
+  padding: 0 0.1em;
+}
+
+/* --- En-tête --- */
+.entete { position: sticky; top: 12px; z-index: 20; margin-top: 12px; }
+.entete .barre {
+  display: flex; align-items: center; gap: 16px; justify-content: space-between;
+  background: var(--papier); border: 2px solid var(--bord); border-radius: 999px;
+  padding: 10px 14px 10px 18px; box-shadow: var(--ombre);
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--encre); }
+.logo img { width: 42px; height: 42px; transform: rotate(-12deg); }
+.logo span { font-family: var(--titres); font-weight: 700; font-size: 1.35rem; color: var(--orange); }
+.logo small { display: block; font-family: var(--texte); font-size: 0.75rem; color: var(--encre-douce); font-weight: 600; margin-top: -4px; }
+.menu { display: flex; gap: 6px; flex-wrap: wrap; }
+.menu a {
+  text-decoration: none; color: var(--encre); font-weight: 700; padding: 8px 16px; border-radius: 999px;
+  transition: background 0.15s;
+}
+.menu a:hover { background: var(--creme); }
+.menu a.actif { background: var(--peche); color: var(--orange-fonce); }
+
+/* --- Boutons --- */
+.bouton {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
+  font: 700 1rem var(--texte); text-decoration: none; padding: 13px 24px; border-radius: 999px;
+  background: var(--orange); color: #fff; box-shadow: 0 5px 0 var(--orange-fonce);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.bouton:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--orange-fonce); }
+.bouton:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--orange-fonce); }
+.bouton.doux { background: var(--papier); color: var(--encre); border: 2px solid var(--bord); box-shadow: 0 5px 0 var(--bord); }
+.bouton.menthe { background: var(--menthe-fonce); box-shadow: 0 5px 0 #17694d; }
+.bouton.petit { padding: 8px 16px; font-size: 0.9rem; }
+.bouton:disabled { opacity: 0.5; cursor: default; transform: none; }
+.actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* --- Héros --- */
+.heros { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 56px 0 40px; }
+.heros p.chapeau { font-size: 1.2rem; color: var(--encre-douce); max-width: 30em; }
+.cadre-photo { position: relative; }
+.cadre-photo img.photo {
+  border-radius: 36px; border: 10px solid var(--papier); box-shadow: var(--ombre);
+  transform: rotate(2deg); aspect-ratio: 3 / 2; object-fit: cover; width: 100%;
+}
+.autocollant { position: absolute; width: 84px; filter: drop-shadow(0 6px 8px rgba(58, 42, 34, 0.18)); }
+.autocollant.haut { top: -30px; right: -18px; transform: rotate(12deg); }
+.autocollant.bas { bottom: -26px; left: -22px; transform: rotate(-14deg); width: 72px; }
+.badge-flottant {
+  position: absolute; bottom: 22px; right: -14px; background: var(--papier); border-radius: 20px;
+  padding: 10px 16px; box-shadow: var(--ombre); font-weight: 700; display: flex; gap: 10px; align-items: center;
+  transform: rotate(-3deg);
+}
+.badge-flottant img { width: 34px; }
+
+/* --- Cartes --- */
+.grille { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.carte {
+  background: var(--papier); border: 2px solid var(--bord); border-radius: var(--rayon);
+  padding: 26px; box-shadow: var(--ombre);
+}
+.carte.peche { background: var(--peche); border-color: var(--peche-fonce); }
+.carte.menthe { background: var(--menthe); border-color: #a9dfc6; }
+.carte.rose { background: var(--rose); border-color: #f5b6c4; }
+.carte.jaune { background: #fff3c4; border-color: var(--jaune); }
+.carte .emoji { width: 64px; height: 64px; margin-bottom: 12px; }
+.carte h3 { margin-bottom: 6px; }
+
+/* Pensionnaires */
+.pensionnaire { padding: 14px; text-align: center; }
+.pensionnaire img.portrait { border-radius: 22px; aspect-ratio: 1; object-fit: cover; width: 100%; margin-bottom: 14px; }
+.pensionnaire .sans-photo {
+  border-radius: 22px; aspect-ratio: 1; width: 100%; margin-bottom: 14px; display: grid; place-items: center;
+  background: var(--peche);
+}
+.pensionnaire .sans-photo img { width: 45%; }
+.pensionnaire h3 { font-size: 1.5rem; margin: 0; }
+.puces { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0 10px; }
+.puce {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 700;
+  padding: 3px 12px; border-radius: 999px; background: var(--creme); border: 2px solid var(--bord);
+}
+.puce.ok { background: var(--menthe); border-color: #a9dfc6; color: #17694d; }
+.puce.attention { background: #fff3c4; border-color: var(--jaune); color: #8a6200; }
+.puce.non { background: #ffe3e3; border-color: #f7b7b9; color: #b3262b; }
+.puce.info { background: var(--peche); border-color: var(--peche-fonce); color: var(--orange-fonce); }
+
+/* Gaston */
+.gaston {
+  display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: center;
+  background: #fff3c4; border: 2px dashed #f0c94a; border-radius: 40px; padding: 30px 36px;
+}
+.gaston img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; border: 8px solid var(--papier); box-shadow: var(--ombre); transform: rotate(-4deg); }
+
+/* Titres de section */
+.titre-section { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+.titre-section img { width: 52px; }
+.titre-section h2 { margin: 0; }
+
+/* --- Tarifs --- */
+.prix { font-family: var(--titres); font-size: 2.6rem; font-weight: 700; color: var(--orange); line-height: 1; }
+.prix small { font-size: 1rem; color: var(--encre-douce); font-weight: 500; }
+.liste-jolie { list-style: none; padding: 0; margin: 0; }
+.liste-jolie li { padding: 10px 0 10px 34px; position: relative; border-bottom: 2px dashed var(--bord); }
+.liste-jolie li:last-child { border-bottom: 0; }
+.liste-jolie li::before { content: '🐾'; position: absolute; left: 0; top: 9px; }
+
+/* --- Formulaires --- */
+.formulaire { display: grid; gap: 18px; }
+.rangee { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+label { font-weight: 700; display: grid; gap: 6px; }
+input, select, textarea {
+  font: inherit; color: inherit; padding: 12px 16px; border-radius: 16px; border: 2px solid var(--bord);
+  background: var(--creme); width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--orange); background: var(--papier); }
+textarea { min-height: 96px; resize: vertical; }
+.message-retour { padding: 14px 18px; border-radius: 18px; font-weight: 700; display: none; }
+.message-retour.visible { display: block; }
+.message-retour.ok { background: var(--menthe); color: #17694d; }
+.message-retour.non { background: #ffe3e3; color: #b3262b; }
+.message-retour.info { background: #fff3c4; color: #8a6200; }
+.masque { display: none !important; }
+
+/* --- Mon espace --- */
+.choix-famille { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 30px; }
+.choix-famille select { width: auto; min-width: 260px; background: var(--papier); }
+.compagnons { grid-template-columns: repeat(auto-fill, minmax(220px, 260px)); }
+.sejour {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 14px 18px; border-radius: 20px; background: var(--creme); margin-bottom: 10px;
+}
+.vide { text-align: center; padding: 26px; color: var(--encre-douce); }
+.vide img { width: 72px; margin: 0 auto 10px; }
+.nouvelle { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 16px; border-radius: 22px; background: var(--creme); margin-bottom: 12px; }
+.nouvelle img { border-radius: 16px; aspect-ratio: 1; object-fit: cover; }
+
+/* --- Pied de page --- */
+.pied { margin-top: 40px; padding: 40px 0 120px; border-top: 2px dashed var(--bord); color: var(--encre-douce); font-size: 0.95rem; }
+.pied .colonnes { display: flex; gap: 32px; justify-content: space-between; flex-wrap: wrap; }
+.pied strong { color: var(--encre); }
+
+/* --- Bulle « Une question ? » --- */
+.bulle-bouton {
+  position: fixed; right: 24px; bottom: 24px; z-index: 50; display: flex; align-items: center; gap: 10px;
+  border: 0; cursor: pointer; font: 700 1.05rem var(--titres); color: #fff;
+  background: var(--orange); padding: 10px 22px 10px 10px; border-radius: 999px; box-shadow: 0 6px 0 var(--orange-fonce), 0 18px 30px rgba(58, 42, 34, 0.25);
+  animation: rebond 3s ease-in-out infinite;
+}
+.bulle-bouton img { width: 44px; height: 44px; background: var(--papier); border-radius: 50%; padding: 5px; }
+@keyframes rebond { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .bulle-bouton { animation: none; } }
+.bulle-fenetre {
+  position: fixed; right: 24px; bottom: 100px; z-index: 50; width: min(380px, calc(100vw - 32px)); height: min(540px, calc(100vh - 140px));
+  display: flex; flex-direction: column; background: var(--papier); border: 2px solid var(--bord); border-radius: 30px;
+  box-shadow: 0 24px 60px rgba(58, 42, 34, 0.28); overflow: hidden;
+  transform-origin: bottom right; transition: transform 0.18s, opacity 0.18s;
+}
+.bulle-fenetre.fermee { transform: scale(0.85); opacity: 0; pointer-events: none; }
+.bulle-tete { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--peche); }
+.bulle-tete img { width: 46px; height: 46px; background: var(--papier); border-radius: 50%; padding: 6px; }
+.bulle-tete strong { font-family: var(--titres); font-size: 1.15rem; display: block; line-height: 1.1; }
+.bulle-tete span { font-size: 0.85rem; color: var(--encre-douce); }
+.bulle-tete button { margin-left: auto; border: 0; background: var(--papier); border-radius: 50%; width: 34px; height: 34px; cursor: pointer; font-size: 1.1rem; }
+.bulle-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--creme); }
+.bulle-msg { max-width: 85%; padding: 10px 14px; border-radius: 20px; white-space: pre-wrap; }
+.bulle-msg.pension { background: var(--papier); border: 2px solid var(--bord); border-bottom-left-radius: 6px; align-self: flex-start; }
+.bulle-msg.famille { background: var(--orange); color: #fff; border-bottom-right-radius: 6px; align-self: flex-end; }
+.bulle-msg.attente { color: var(--encre-douce); font-style: italic; }
+.bulle-saisie { display: flex; gap: 8px; padding: 12px; border-top: 2px solid var(--bord); }
+.bulle-saisie input { border-radius: 999px; background: var(--creme); }
+.bulle-saisie button { flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--orange); color: #fff; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 0 var(--orange-fonce); }
+
+/* --- Espace équipe --- */
+body.equipe .entete .barre { background: #f2fbf6; border-color: #a9dfc6; }
+body.equipe .logo span { color: var(--menthe-fonce); }
+body.equipe .menu a.actif { background: var(--menthe); color: #17694d; }
+.tableau-bord { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; align-items: start; }
+.tableau-bord .large { grid-column: 1 / -1; }
+.planning { width: 100%; border-collapse: separate; border-spacing: 5px; font-size: 0.9rem; }
+.planning th { font-weight: 700; color: var(--encre-douce); font-size: 0.8rem; text-transform: capitalize; }
+.planning td { text-align: center; border-radius: 12px; padding: 8px 2px; font-weight: 800; background: var(--menthe); color: #17694d; }
+.planning td.presque { background: #fff3c4; color: #8a6200; }
+.planning td.plein { background: #ffe3e3; color: #b3262b; }
+.planning td.libelle { background: transparent; text-align: left; color: var(--encre); white-space: nowrap; }
+.ligne-demande { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: var(--creme); border-radius: 18px; margin-bottom: 10px; }
+.present { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: start; padding: 12px; background: var(--creme); border-radius: 20px; margin-bottom: 10px; }
+.present .vignette { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; background: var(--peche); display: grid; place-items: center; }
+.present .vignette img { width: 60%; }
+.present img.vignette { display: block; }
+.note { font-size: 0.95rem; margin-top: 4px; }
+.note em { color: var(--encre-douce); font-style: normal; font-weight: 700; }
+
+/* --- Petits écrans --- */
+@media (max-width: 860px) {
+  .heros, .gaston, .tableau-bord { grid-template-columns: 1fr; }
+  .gaston img { width: 200px; margin: 0 auto; }
+  .entete .barre { border-radius: 28px; flex-direction: column; align-items: stretch; }
+  .menu { justify-content: center; }
+  .cadre-photo { margin: 10px 14px; }
+  .planning-defile { overflow-x: auto; }
+}
