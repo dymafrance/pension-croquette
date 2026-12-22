@@ -14,7 +14,7 @@ Beaucoup de chats mangent peu les deux premiers jours : c'est normal. Ils ont un
 
 ## Est-ce que je peux avoir des nouvelles ?
 
-Oui : chaque soir, un petit mot et une photo arrivent dans « Mon espace ». Vous pouvez aussi nous écrire dans la bulle « Une question ? », en bas de chaque page.
+Oui : chaque soir, un petit mot arrive dans « Mon espace », avec une photo quand c'est possible. Vous pouvez aussi nous écrire dans la bulle « Une question ? », en bas de chaque page.
 
 ## Est-ce que je peux apporter ses croquettes ?
 

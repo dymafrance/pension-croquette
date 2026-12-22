@@ -23,7 +23,7 @@ Une nuit compte du jour d'arrivée au lendemain. Un séjour du lundi au vendredi
 
 ## Les réductions
 
-- Deuxième animal de la même famille, pendant le même séjour : **-15 %** sur ses nuits.
+- Deuxième animal de la même famille, pendant le même séjour : **-15 %** sur les nuits de l'animal le moins cher.
 - Séjour de 14 nuits ou plus : **-10 %** sur toutes les nuits.
 - Les deux réductions s'additionnent.
 
