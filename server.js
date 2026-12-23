@@ -1,10 +1,12 @@
 // Le serveur du site de la Pension Croquette : les pages, et une petite API pour les données.
+import './serveur/reglages.js'; // en premier : les autres fichiers peuvent avoir besoin de la clé
+import { createHash, timingSafeEqual } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { lire, ecrire, aujourdhui, ajouterJours, nouvelId } from './serveur/donnees.js';
-import { ouvrir, repondre, joindre } from './serveur/support.js';
+import { ouvrir, repondre, joindre, decider } from './serveur/support.js';
 
 const racine = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -144,23 +146,40 @@ app.get('/api/planning', (req, res) => {
   });
 });
 
-app.get('/api/presents', (req, res) => {
-  const etat = lire();
-  const jour = aujourdhui();
-  const presents = etat.sejours.filter((s) => s.statut === 'confirmé' && s.du <= jour && jour < s.au);
-  res.json(
-    presents.map((s) => ({
+// Les pensionnaires présents un jour donné, avec les notes de l'équipe sur cette journée.
+function presentsLe(etat, jour) {
+  return etat.sejours
+    .filter((s) => s.statut === 'confirmé' && s.du <= jour && jour < s.au)
+    .map((s) => ({
       ...s,
       animal: animalDe(etat, s.animal),
       notes: etat.notes.filter((n) => n.animal === s.animal && n.date === jour),
-    })),
-  );
-});
+    }));
+}
 
-app.get('/api/notes', (req, res) => {
-  const etat = lire();
+app.get('/api/presents', (req, res) => res.json(presentsLe(lire(), aujourdhui())));
+
+// Une route réservée aux programmes qui connaissent SECRET_NOTES (fichier .env), envoyé dans l'en-tête
+// « Authorization: Bearer … ». Tant que le secret n'est pas défini, la route reste fermée.
+const empreinte = (texte) => createHash('sha256').update(texte).digest();
+function avecSecret(req, res, next) {
+  const secret = process.env.SECRET_NOTES;
+  if (!secret) return res.status(503).json({ erreur: "Route fermée : aucun secret n'est défini sur le serveur." });
+  const recu = (req.get('authorization') || '').replace(/^Bearer /i, '');
+  if (!timingSafeEqual(empreinte(recu), empreinte(secret))) return res.status(401).json({ erreur: 'Secret absent ou incorrect.' });
+  next();
+}
+
+// Les notes du jour, pour écrire les nouvelles du soir : tous les présents, même ceux qui n'ont pas encore de note.
+app.get('/api/notes', avecSecret, (req, res) => {
   const date = req.query.date || aujourdhui();
-  res.json(etat.notes.filter((n) => n.date === date).map((n) => ({ ...n, animal: animalDe(etat, n.animal) })));
+  const pensionnaires = presentsLe(lire(), date).map(({ animal, notes }) => ({
+    animal: animal.id,
+    nom: animal.nom,
+    espece: animal.espece,
+    notes: notes.map(({ auteur, texte, photo }) => ({ auteur, texte, photo })),
+  }));
+  res.json({ date, pensionnaires });
 });
 
 app.post('/api/notes', (req, res) => {
@@ -174,8 +193,63 @@ app.post('/api/notes', (req, res) => {
 });
 
 app.get('/api/nouvelles', (req, res) => res.json(lire().nouvelles));
+
+// Les nouvelles du soir d'un pensionnaire. Une seule par jour : les écrire de nouveau remplace les premières.
+app.post('/api/nouvelles', (req, res) => {
+  const etat = lire();
+  const { animal, texte, photo } = req.body;
+  if (!animalDe(etat, animal) || !texte?.trim()) return res.status(400).json({ erreur: 'Choisissez un pensionnaire et écrivez ses nouvelles.' });
+  const nouvelle = { id: nouvelId('nv'), animal, date: aujourdhui(), texte: texte.trim(), photo: photo || null };
+  etat.nouvelles = etat.nouvelles.filter((n) => n.animal !== animal || n.date !== nouvelle.date);
+  etat.nouvelles.push(nouvelle);
+  ecrire(etat);
+  res.status(201).json(nouvelle);
+});
+
 app.get('/api/conversations', (req, res) => res.json(lire().conversations));
+
+// Garde une copie de l'échange pour la page de l'équipe. Rien n'est gardé tant qu'aucun agent n'est branché.
+function garderEchange({ branche, conversation: id, reponse }, message) {
+  if (!branche || !id) return;
+  const etat = lire();
+  const date = new Date().toISOString();
+  let conversation = etat.conversations.find((c) => c.id === id);
+  if (!conversation) {
+    conversation = { id, messages: [] };
+    etat.conversations.push(conversation);
+  }
+  if (message) conversation.messages.push({ qui: 'famille', texte: message, date });
+  if (reponse) conversation.messages.push({ qui: 'pension', texte: reponse, date });
+  ecrire(etat);
+}
+
 app.get('/api/accords', (req, res) => res.json(lire().accords));
+
+function noterDecision(id, statut) {
+  const etat = lire();
+  const accord = etat.accords.find((a) => a.id === id);
+  accord.statut = statut;
+  ecrire(etat);
+  return accord;
+}
+
+// L'équipe accepte ou refuse : la décision est notée, puis transmise à decider() (serveur/support.js).
+app.patch('/api/accords/:id', async (req, res) => {
+  const { statut } = req.body;
+  const demande = lire().accords.find((a) => a.id === req.params.id);
+  if (!demande) return res.status(404).json({ erreur: 'Demande inconnue' });
+  if (!['accepté', 'refusé'].includes(statut)) return res.status(400).json({ erreur: 'Statut invalide' });
+  if (demande.statut !== 'en attente') return res.status(409).json({ erreur: 'Cette demande a déjà reçu une réponse.' });
+  const accord = noterDecision(demande.id, statut);
+  try {
+    garderEchange(await decider({ accord }));
+  } catch (erreur) {
+    console.error(erreur);
+    noterDecision(demande.id, 'en attente');
+    return res.status(502).json({ erreur: "La décision n'a pas pu être transmise. Réessayez dans un instant." });
+  }
+  res.json(accord);
+});
 
 // --- La bulle « Une question ? » : voir serveur/support.js ---
 
@@ -184,7 +258,9 @@ app.post('/api/support/ouverture', async (req, res) => res.json(await ouvrir()))
 app.post('/api/support', async (req, res) => {
   const { conversation, message } = req.body;
   if (!message?.trim()) return res.status(400).json({ erreur: 'Message vide' });
-  res.json(await repondre({ conversation, message: message.trim() }));
+  const resultat = await repondre({ conversation, message: message.trim() });
+  garderEchange(resultat, message.trim());
+  res.json(resultat);
 });
 
 // Une photo ou un PDF envoyé dans la bulle : enregistré dans donnees/fichiers/, puis confié à joindre().
@@ -197,7 +273,10 @@ app.post('/api/support/fichier', async (req, res) => {
   const propre = String(nom || 'fichier').replace(/\.[^.]*$/, '').replace(/[^\p{L}\p{N}_-]+/gu, '-').slice(0, 60);
   const chemin = path.join(dossier, `${nouvelId('f')}-${propre}${TYPES_ACCEPTES[type]}`);
   fs.writeFileSync(chemin, Buffer.from(contenu, 'base64'));
-  res.json(await joindre({ conversation, fichier: { nom: nom || path.basename(chemin), type, chemin } }));
+  const fichier = { nom: nom || path.basename(chemin), type, chemin };
+  const resultat = await joindre({ conversation, fichier });
+  garderEchange(resultat, `📎 ${fichier.nom}`);
+  res.json(resultat);
 });
 
 const port = Number(process.env.PORT) || 3000;

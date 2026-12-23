@@ -1,5 +1,6 @@
-// La bulle « Une question ? » passe par ces trois fonctions. C'est ici qu'on branche l'agent Croquette
-// (voir docs/brancher-croquette.md). Tant qu'il n'est pas branché, la bulle donne le numéro de la pension.
+// Le seul endroit où l'on branche l'agent Croquette (voir docs/brancher-croquette.md) : trois fonctions pour
+// la bulle « Une question ? », une pour les décisions de l'équipe. Tant que l'agent n'est pas branché, la bulle
+// donne le numéro de la pension.
 
 // Appelée quand une famille ouvre la bulle, avant son premier message.
 // Renvoie l'identifiant de la conversation (null tant qu'aucun agent n'est branché).
@@ -26,4 +27,10 @@ export async function joindre({ conversation, fichier }) {
     conversation: conversation ?? null,
     reponse: `Merci, nous avons bien reçu « ${fichier.nom} ». Léa ou Malik le regarderont : notre assistant n'est pas encore branché.`,
   };
+}
+
+// Appelée quand l'équipe accepte ou refuse une demande d'accord dans son espace.
+// `accord` = { id, conversation, demande, statut }, où `statut` vaut « accepté » ou « refusé ».
+export async function decider({ accord }) {
+  return { branche: false, conversation: accord.conversation ?? null, reponse: null };
 }

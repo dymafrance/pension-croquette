@@ -20,12 +20,12 @@ async function planning() {
 async function presents() {
   const liste = await api('/api/presents');
   document.querySelector('#resume').textContent = `${liste.length} pensionnaires au jardin aujourd'hui.`;
-  document.querySelector('#choix-present').innerHTML = liste.map((s) => `<option value="${s.animal.id}">${echapper(s.animal.nom)}</option>`).join('');
+  document.querySelector('#choix-present').innerHTML = liste.map((s) => `<option value="${echapper(s.animal.id)}">${echapper(s.animal.nom)}</option>`).join('');
   document.querySelector('#presents').innerHTML = liste
     .map((s) => {
       const a = s.animal;
       const vignette = a.photo
-        ? `<img class="vignette" src="${a.photo}" alt="">`
+        ? `<img class="vignette" src="${echapper(a.photo)}" alt="">`
         : `<div class="vignette"><img src="${emoji(a.espece === 'chat' ? 'cat' : 'dog')}" alt=""></div>`;
       const notes = s.notes.map((n) => `<div class="note"><em>${echapper(n.auteur)} :</em> ${echapper(n.texte)}</div>`).join('');
       return `<div class="present">${vignette}<div><strong>${echapper(a.nom)}</strong> <span class="petit discret">· ${echapper(a.race)}</span>${notes || '<div class="note discret">Pas encore de note aujourd\'hui.</div>'}</div></div>`;
@@ -56,14 +56,53 @@ async function demandes() {
   );
 }
 
-async function echanges() {
-  const [conversations, accords] = await Promise.all([api('/api/conversations'), api('/api/accords')]);
-  document.querySelector('#conversations').innerHTML = conversations.length
-    ? conversations.map((c) => `<div class="ligne-demande">${echapper(c.resume || c.id)}</div>`).join('')
+// Les conversations de la bulle, la plus récente en haut. Un clic déplie les messages.
+async function conversations() {
+  const liste = await api('/api/conversations');
+  const derniere = (c) => c.messages.at(-1).date;
+  document.querySelector('#conversations').innerHTML = liste.length
+    ? liste
+        .sort((a, b) => derniere(b).localeCompare(derniere(a)))
+        .map((c) => {
+          const quand = new Date(derniere(c)).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+          const messages = c.messages.map((m) => `<div class="bulle-msg ${m.qui === 'famille' ? 'famille' : 'pension'}">${echapper(m.texte)}</div>`).join('');
+          return `
+        <details class="conversation">
+          <summary><strong>${echapper(c.resume || c.messages[0].texte)}</strong><span class="discret petit">${quand} · ${c.messages.length} message${c.messages.length > 1 ? 's' : ''}</span></summary>
+          <div class="conversation-messages">${messages}</div>
+        </details>`;
+        })
+        .join('')
     : vide('speech_balloon', "Les conversations de la bulle « Une question ? » apparaîtront ici.");
-  document.querySelector('#accords').innerHTML = accords.length
-    ? accords.map((a) => `<div class="ligne-demande">${echapper(a.demande)}</div>`).join('')
+}
+
+const DECISIONS = { 'accepté': ['ok', 'Accepté'], 'refusé': ['non', 'Refusé'] };
+
+// Les demandes d'accord : deux boutons tant que l'équipe n'a pas répondu, sa décision ensuite.
+async function accords() {
+  const liste = await api('/api/accords');
+  const zone = document.querySelector('#accords');
+  zone.innerHTML = liste.length
+    ? liste
+        .map((a) => {
+          const [genre, libelle] = DECISIONS[a.statut] || [];
+          const suite = genre
+            ? `<span class="puce ${genre}">${libelle}</span>`
+            : `<div class="actions"><button class="bouton menthe petit" data-id="${echapper(a.id)}" data-statut="accepté">Accepter</button><button class="bouton doux petit" data-id="${echapper(a.id)}" data-statut="refusé">Refuser</button></div>`;
+          return `<div class="ligne-demande"><div>${echapper(a.demande)}</div>${suite}</div>`;
+        })
+        .join('')
     : vide('handshake', 'Aucune demande d\'accord.');
+  zone.querySelectorAll('button[data-id]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      zone.querySelectorAll('button').forEach((bouton) => { bouton.disabled = true; });
+      let erreur = null;
+      await api(`/api/accords/${encodeURIComponent(b.dataset.id)}`, { method: 'PATCH', body: { statut: b.dataset.statut } }).catch((e) => { erreur = e.message; });
+      await accords();
+      if (erreur) zone.insertAdjacentHTML('beforeend', `<div class="message-retour visible non">${echapper(erreur)}</div>`);
+      conversations();
+    }),
+  );
 }
 
 document.querySelector('#note').addEventListener('submit', async (e) => {
@@ -77,4 +116,5 @@ document.querySelector('#note').addEventListener('submit', async (e) => {
 planning();
 presents();
 demandes();
-echanges();
+conversations();
+accords();

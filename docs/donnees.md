@@ -5,10 +5,10 @@ Tout est dans un fichier JSON : `donnees/etat.json`. Il n'est pas versionné : i
 ## Repartir de zéro
 
 ```bash
-npm run reinitialiser
+node --run reinitialiser
 ```
 
-Remet le site dans son état de départ : les séjours en cours, les demandes, les notes du jour. Les dates de `depart.json` sont des décalages en jours à partir d'aujourd'hui (`"debut": -1, "nuits": 7` : arrivé hier pour sept nuits), si bien que le site a toujours l'air « vivant », quel que soit le jour où on le lance.
+Remet le site dans son état de départ : les séjours en cours, les demandes, les notes du jour. Les nouvelles, les conversations, les demandes d'accord et les fichiers reçus sont effacés. Les dates de `depart.json` sont des décalages en jours à partir d'aujourd'hui (`"debut": -1, "nuits": 7` : arrivé hier pour sept nuits), si bien que le site a toujours l'air « vivant », quel que soit le jour où on le lance.
 
 ## Ce que contient `etat.json`
 
@@ -19,13 +19,13 @@ Remet le site dans son état de départ : les séjours en cours, les demandes, l
 | `animaux` | `id`, `nom`, `espece` (`chien` ou `chat`), `race`, `age`, `poids`, `famille`, `photo`, `carnet` (`vérifié` ou `à envoyer`), `presentation` |
 | `sejours` | `id`, `animal`, `du`, `au` (jour du départ, non compté comme nuit), `statut` (`en attente`, `confirmé`, `refusé`, `annulé`, `terminé`) |
 | `notes` | notes de l'équipe sur la journée d'un animal : `animal`, `date`, `auteur`, `texte`, `photo` |
-| `nouvelles` | nouvelles du soir envoyées aux familles : `animal`, `date`, `texte`, `photo` |
-| `conversations` | conversations de la bulle, pour l'espace équipe |
-| `accords` | demandes d'accord adressées à l'équipe (un geste commercial, une exception au règlement…) |
+| `nouvelles` | nouvelles du soir envoyées aux familles : `id`, `animal`, `date`, `texte`, `photo` ; une seule par animal et par jour |
+| `conversations` | copie des conversations de la bulle, pour l'espace équipe : `id` (celui que renvoie `serveur/support.js`), `messages` (`qui` : `famille` ou `pension`, `texte`, `date`) et, plus tard, `resume`, affiché à la place du premier message |
+| `accords` | demandes d'accord adressées à l'équipe (une annulation, un geste commercial…) : `id`, `conversation`, `demande` (le texte lu par l'équipe), `statut` (`en attente`, `accepté`, `refusé`) |
 
-Les trois dernières listes sont vides au départ : c'est Croquette qui les remplit, au fil de la formation.
+Les trois dernières listes sont vides au départ, et le restent tant que Croquette n'est pas branché : elles se remplissent au fil de la formation.
 
-Les photos et PDF envoyés dans la bulle sont enregistrés dans `donnees/fichiers/` (non versionné, vidé par `npm run reinitialiser`).
+Les photos et PDF envoyés dans la bulle sont enregistrés dans `donnees/fichiers/` (non versionné, vidé par `node --run reinitialiser`).
 
 ## Les pensionnaires de départ
 

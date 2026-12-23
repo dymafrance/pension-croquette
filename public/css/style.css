@@ -252,6 +252,10 @@ body.equipe .menu a.actif { background: var(--menthe); color: #17694d; }
 .present img.vignette { display: block; }
 .note { font-size: 0.95rem; margin-top: 4px; }
 .note em { color: var(--encre-douce); font-style: normal; font-weight: 700; }
+.conversation { padding: 12px 16px; background: var(--creme); border-radius: 18px; margin-bottom: 10px; }
+.conversation summary { cursor: pointer; }
+.conversation summary .petit { display: block; }
+.conversation-messages { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; overflow-wrap: anywhere; }
 
 /* --- Petits écrans --- */
 @media (max-width: 860px) {
