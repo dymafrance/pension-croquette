@@ -17,7 +17,7 @@ D'abord dans `serveur/support.js`. Le direct et la reprise d'une conversation de
 
 - `branche` : `false` tant que l'agent n'est pas branché, `true` ensuite, même quand il n'a pas pu répondre.
 - `conversation` : l'identifiant qui permet de retrouver la conversation chez OpenAI. La page le garde et le renvoie à chaque message. Il peut rester à `null` dans `ouvrir()`, s'il n'est connu qu'au premier message.
-- `reponse` : le texte à afficher dans la bulle, sans mise en forme. Pour `decider()`, `null` s'il n'y a rien à dire.
+- `reponse` : le texte à afficher dans la bulle, sans mise en forme : retirer les `**` et autres signes que l'agent pourrait mettre. Pour `decider()`, `null` s'il n'y a rien à dire.
 
 ## Ce que le site fait déjà
 
@@ -37,7 +37,7 @@ D'abord dans `serveur/support.js`. Le direct et la reprise d'une conversation de
 - Le serveur ne reprend qu'une conversation présente dans sa copie (`conversations`) ; pour un numéro inconnu venu de la page, il en ouvre une neuve. Cela ne prouve pas que la conversation est bien celle de cette famille : à compléter avant la mise en ligne.
 - Si Croquette attend quelque chose du site (événement `agent.session.requires_action`) que le site ne sait pas donner, arrêter là et répondre par le message poli : sinon la bulle attend pour rien.
 - Si la session est introuvable ou en échec, en ouvrir une neuve en lui redonnant la conversation gardée par le site. L'équipe ne doit voir qu'une seule conversation.
-- La bulle ne reste jamais bloquée : clé absente, erreur ou réponse trop longue à venir, la famille reçoit un message poli avec le numéro de la pension.
+- La bulle ne reste jamais bloquée : clé absente, erreur ou réponse trop longue à venir, la famille reçoit un message poli avec le numéro de la pension. Ne pas abandonner trop tôt : quand Croquette se sert d'un outil, sa réponse peut prendre plus d'une minute. Attendre au moins 150 secondes.
 - Quand Croquette a besoin des données du site (places libres, séjours…), c'est le serveur qui va les chercher et qui les lui donne. L'agent ne touche pas au fichier de données.
 - Ce que Croquette ne fait pas seul (modifier ou annuler un séjour, accorder une remise) passe par une demande d'accord à l'équipe (`accords`, voir [donnees.md](donnees.md)).
 - Croquette ne valide jamais un carnet de vaccination : c'est l'équipe qui le fait.
@@ -45,7 +45,7 @@ D'abord dans `serveur/support.js`. Le direct et la reprise d'une conversation de
 ## La réponse en direct
 
 - Le texte arrive par morceaux (`agent.session.turn.output_text.delta`). Des morceaux peuvent manquer : à la fin, remplacer ce qui est affiché par le texte entier (`agent.session.turn.output_text.done`).
-- Pendant que Croquette se sert d'un outil, l'indiquer dans la bulle (« Croquette cherche… »).
+- Pendant que Croquette se sert d'un outil, l'indiquer dans la bulle (« Croquette cherche… »), sans que l'indication clignote. Seule la réponse finale s'affiche : un message de phase `commentary` est une étape de travail, pas une réponse.
 - La copie pour l'équipe se fait toujours, même si la famille ferme la page avant la fin. La reprise d'une conversation en dépend.
 
 ## La reprise d'une conversation
