@@ -27,14 +27,31 @@ D'abord dans `serveur/support.js`. Le direct et la reprise d'une conversation de
 
 ## Ce qu'il faut respecter
 
+- Le paquet à installer est `openai`, dans sa dernière version. L'agent existe déjà : ne pas en créer un autre, ni une autre clé.
 - La clé est dans `.env`, sous le nom `OPENAI_API_KEY`. L'identifiant de l'agent va à côté, sous le nom `CROQUETTE_AGENT_ID`. Le serveur lit `.env` au démarrage : le relancer après un changement.
 - La session se crée au premier message de la famille, ou à sa première photo, avec ce message dedans : `ouvrir()` n'appelle pas OpenAI et renvoie `conversation: null`. Tant que Croquette ne fait que répondre, il n'a pas besoin de machine : créer la session avec `environment: { type: 'none' }`, écrit explicitement, sinon elle prend la machine par défaut de l'agent.
-- Une photo part dans le message, avec une phrase qui dit ce qu'elle est. La demande entière ne dépasse pas 4 Mio et l'image encodée grossit d'un tiers : réduire une photo de plus de 3 Mo. Un message n'accepte pas de PDF : dire à la famille que l'équipe l'a reçu, sans prétendre l'avoir lu.
+- Une création de session ne se relance pas toute seule (`maxRetries: 0`) : le paquet le fait par défaut, et la famille se retrouverait avec deux sessions.
+- La date du jour part avec chaque message : rien ne dit que Croquette la connaît, et il en a besoin pour un vaccin ou un séjour.
+- Un message à la fois par conversation : le suivant attend la fin de la réponse, dans la page comme sur le serveur.
+- Une photo part dans le message, avec une phrase qui dit ce qu'elle est. La demande entière ne dépasse pas 4 Mio et l'image encodée grossit d'un tiers : réduire une photo de plus de 3 Mo. Un message n'accepte pas de PDF : dire à la famille que l'équipe l'a reçu, sans prétendre l'avoir lu. Si c'est son premier envoi, le signaler quand même à Croquette par une phrase : la session s'ouvre, et l'équipe garde l'échange.
 - Le serveur ne reprend qu'une conversation présente dans sa copie (`conversations`) ; pour un numéro inconnu venu de la page, il en ouvre une neuve. Cela ne prouve pas que la conversation est bien celle de cette famille : à compléter avant la mise en ligne.
+- Si Croquette attend quelque chose du site (événement `agent.session.requires_action`) que le site ne sait pas donner, arrêter là et répondre par le message poli : sinon la bulle attend pour rien.
+- Si la session est introuvable ou en échec, en ouvrir une neuve en lui redonnant la conversation gardée par le site. L'équipe ne doit voir qu'une seule conversation.
 - La bulle ne reste jamais bloquée : clé absente, erreur ou réponse trop longue à venir, la famille reçoit un message poli avec le numéro de la pension.
 - Quand Croquette a besoin des données du site (places libres, séjours…), c'est le serveur qui va les chercher et qui les lui donne. L'agent ne touche pas au fichier de données.
 - Ce que Croquette ne fait pas seul (modifier ou annuler un séjour, accorder une remise) passe par une demande d'accord à l'équipe (`accords`, voir [donnees.md](donnees.md)).
 - Croquette ne valide jamais un carnet de vaccination : c'est l'équipe qui le fait.
+
+## La réponse en direct
+
+- Le texte arrive par morceaux (`agent.session.turn.output_text.delta`). Des morceaux peuvent manquer : à la fin, remplacer ce qui est affiché par le texte entier (`agent.session.turn.output_text.done`).
+- Pendant que Croquette se sert d'un outil, l'indiquer dans la bulle (« Croquette cherche… »).
+- La copie pour l'équipe se fait toujours, même si la famille ferme la page avant la fin. La reprise d'une conversation en dépend.
+
+## La reprise d'une conversation
+
+- Aujourd'hui, `ouvrir()` ne reçoit pas de numéro et ne rend pas les messages passés, et la page oublie la conversation dès qu'on en change : les trois sont à ajouter.
+- La page ne reçoit que sa propre conversation. Ne jamais servir `/api/conversations` à une famille : cette liste contient les échanges de tout le monde.
 
 ## La documentation d'OpenAI
 
@@ -43,8 +60,9 @@ L'Agents API évolue vite : lire ces pages avant d'écrire le code, plutôt que 
 - Vue d'ensemble : https://developers.openai.com/api/docs/guides/agents-api/overview
 - Démarrage rapide, avec les droits que la clé doit avoir : https://developers.openai.com/api/docs/guides/agents-api/quickstart
 - Réglages d'un agent : https://developers.openai.com/api/docs/guides/agents-api/configuration
-- Sessions : https://developers.openai.com/api/docs/guides/agents-api/sessions
+- Sessions, avec l'envoi d'une image (« Send an image ») : https://developers.openai.com/api/docs/guides/agents-api/sessions
+- Sessions déjà ouvertes, les retrouver et les gérer : https://developers.openai.com/api/docs/guides/agents-api/sessions/manage
 - Événements : https://developers.openai.com/api/docs/guides/agents-api/sessions/events
-- Fichiers : https://developers.openai.com/api/docs/guides/agents-api/environments/files
+- Fichiers déposés dans la machine de l'agent (pas pour une photo de la bulle) : https://developers.openai.com/api/docs/guides/agents-api/environments/files
 - Fonctions, pour les données du site : https://developers.openai.com/api/docs/guides/agents-api/tools/functions
 - Erreurs : https://developers.openai.com/api/docs/guides/agents-api/errors
