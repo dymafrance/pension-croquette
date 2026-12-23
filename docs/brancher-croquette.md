@@ -6,7 +6,7 @@ Croquette est un agent créé sur la [plateforme OpenAI](https://platform.openai
 
 ## Où se branche l'agent
 
-Uniquement dans `serveur/support.js`. Le site appelle déjà ses quatre fonctions :
+D'abord dans `serveur/support.js`. Le direct et la reprise d'une conversation demandent aussi de changer `server.js` et `public/js/commun.js`. Le site appelle déjà ses quatre fonctions :
 
 | Fonction | Appelée quand | Doit renvoyer |
 | --- | --- | --- |
@@ -28,6 +28,9 @@ Uniquement dans `serveur/support.js`. Le site appelle déjà ses quatre fonction
 ## Ce qu'il faut respecter
 
 - La clé est dans `.env`, sous le nom `OPENAI_API_KEY`. L'identifiant de l'agent va à côté, sous le nom `CROQUETTE_AGENT_ID`. Le serveur lit `.env` au démarrage : le relancer après un changement.
+- La session se crée au premier message de la famille, ou à sa première photo, avec ce message dedans : `ouvrir()` n'appelle pas OpenAI et renvoie `conversation: null`. Tant que Croquette ne fait que répondre, il n'a pas besoin de machine : créer la session avec `environment: { type: 'none' }`, écrit explicitement, sinon elle prend la machine par défaut de l'agent.
+- Une photo part dans le message, avec une phrase qui dit ce qu'elle est. La demande entière ne dépasse pas 4 Mio et l'image encodée grossit d'un tiers : réduire une photo de plus de 3 Mo. Un message n'accepte pas de PDF : dire à la famille que l'équipe l'a reçu, sans prétendre l'avoir lu.
+- Le serveur ne reprend qu'une conversation présente dans sa copie (`conversations`) ; pour un numéro inconnu venu de la page, il en ouvre une neuve. Cela ne prouve pas que la conversation est bien celle de cette famille : à compléter avant la mise en ligne.
 - La bulle ne reste jamais bloquée : clé absente, erreur ou réponse trop longue à venir, la famille reçoit un message poli avec le numéro de la pension.
 - Quand Croquette a besoin des données du site (places libres, séjours…), c'est le serveur qui va les chercher et qui les lui donne. L'agent ne touche pas au fichier de données.
 - Ce que Croquette ne fait pas seul (modifier ou annuler un séjour, accorder une remise) passe par une demande d'accord à l'équipe (`accords`, voir [donnees.md](donnees.md)).
