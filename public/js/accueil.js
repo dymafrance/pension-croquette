@@ -6,9 +6,9 @@ document.querySelector('#pensionnaires').innerHTML = pensionnaires
   .map(
     (a) => `
     <article class="carte pensionnaire">
-      <img class="portrait" src="${a.photo}" alt="${echapper(a.nom)}">
+      <img class="portrait" src="${echapper(a.photo)}" alt="${echapper(a.nom)}">
       <h3>${echapper(a.nom)}</h3>
-      <div class="puces"><span class="puce">${a.espece === 'chat' ? '🐱' : '🐶'} ${echapper(a.race)}</span><span class="puce">${a.age} ans</span></div>
+      <div class="puces"><span class="puce">${a.espece === 'chat' ? '🐱' : '🐶'} ${echapper(a.race)}</span><span class="puce">${echapper(a.age)} ans</span></div>
       <p class="discret">${echapper(a.presentation)}</p>
     </article>`,
   )

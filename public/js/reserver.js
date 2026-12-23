@@ -7,7 +7,7 @@ const choixAnimal = document.querySelector('#animal');
 const retour = document.querySelector('#retour');
 const familles = await api('/api/familles');
 
-choixFamille.insertAdjacentHTML('beforeend', familles.map((f) => `<option value="${f.id}">${echapper(f.nom)}</option>`).join(''));
+choixFamille.insertAdjacentHTML('beforeend', familles.map((f) => `<option value="${echapper(f.id)}">${echapper(f.nom)}</option>`).join(''));
 
 function afficher(texte, genre) {
   retour.textContent = texte;
@@ -20,7 +20,7 @@ function majChamps() {
   document.querySelector('#champ-email').classList.toggle('masque', !!famille);
   choixAnimal.innerHTML =
     '<option value="">Un nouveau pensionnaire</option>' +
-    (famille?.animaux || []).map((a) => `<option value="${a.id}">${echapper(a.nom)}</option>`).join('');
+    (famille?.animaux || []).map((a) => `<option value="${echapper(a.id)}">${echapper(a.nom)}</option>`).join('');
   majAnimal();
 }
 

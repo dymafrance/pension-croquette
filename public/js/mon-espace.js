@@ -3,7 +3,7 @@ import { api, echapper, emoji, periode, jourCourt } from './commun.js';
 
 const choix = document.querySelector('#famille');
 const familles = await api('/api/familles');
-choix.innerHTML = familles.map((f) => `<option value="${f.id}">${echapper(f.nom)}</option>`).join('');
+choix.innerHTML = familles.map((f) => `<option value="${echapper(f.id)}">${echapper(f.nom)}</option>`).join('');
 choix.value = sessionStorage.getItem('famille') || familles[0].id;
 
 const STATUTS = {
@@ -16,7 +16,7 @@ const STATUTS = {
 
 function portrait(a) {
   return a.photo
-    ? `<img class="portrait" src="${a.photo}" alt="${echapper(a.nom)}">`
+    ? `<img class="portrait" src="${echapper(a.photo)}" alt="${echapper(a.nom)}">`
     : `<div class="sans-photo"><img src="${emoji(a.espece === 'chat' ? 'cat' : 'dog')}" alt=""></div>`;
 }
 
@@ -50,7 +50,7 @@ async function afficher() {
   document.querySelector('#nouvelles').innerHTML = nouvelles.length
     ? nouvelles
         .map(
-          (n) => `<div class="nouvelle">${n.photo ? `<img src="${n.photo}" alt="">` : `<img src="${emoji('camera_with_flash')}" alt="">`}<div><strong>${jourCourt(n.date)}</strong><p>${echapper(n.texte)}</p></div></div>`,
+          (n) => `<div class="nouvelle">${n.photo ? `<img src="${echapper(n.photo)}" alt="">` : `<img src="${emoji('camera_with_flash')}" alt="">`}<div><strong>${jourCourt(n.date)}</strong><p>${echapper(n.texte)}</p></div></div>`,
         )
         .join('')
     : `<div class="vide"><img src="${emoji('crescent_moon')}" alt="">Pendant un séjour, un petit mot et une photo arrivent ici chaque soir.</div>`;
