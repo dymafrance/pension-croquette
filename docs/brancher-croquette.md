@@ -1,54 +1,47 @@
 # Brancher Croquette sur le site
 
-Croquette est un agent créé dans la Claude Console (Managed Agents). Le site lui parle depuis le serveur, jamais depuis le navigateur : la clé d'API ne doit pas arriver dans une page.
+À lire seulement quand on demande de brancher l'agent. Jusque-là, la bulle « Une question ? » donne le numéro de la pension, et c'est normal.
+
+Croquette est un agent créé sur la [plateforme OpenAI](https://platform.openai.com/agents), avec l'Agents API. Le site lui parle depuis son serveur, jamais depuis le navigateur : tout ce qui arrive dans une page peut être lu par n'importe qui, la clé d'API aussi.
 
 ## Où se branche l'agent
 
-Uniquement dans `serveur/support.js`, qui exporte trois fonctions déjà appelées par le site :
+Uniquement dans `serveur/support.js`. Le site appelle déjà ses quatre fonctions :
 
 | Fonction | Appelée quand | Doit renvoyer |
 | --- | --- | --- |
 | `ouvrir()` | une famille ouvre la bulle, avant son premier message | `{ branche, conversation }` |
 | `repondre({ conversation, message })` | à chaque message de la famille | `{ branche, conversation, reponse }` |
-| `joindre({ conversation, fichier })` | la famille envoie une photo ou un PDF avec le trombone (le carnet de vaccination, par exemple) ; `fichier` = `{ nom, type, chemin }`, le fichier est déjà enregistré dans `donnees/fichiers/` | `{ branche, conversation, reponse }` |
+| `joindre({ conversation, fichier })` | la famille envoie une photo (JPG, PNG, WebP) ou un PDF ; `fichier` = `{ nom, type, chemin }`, déjà enregistré dans `donnees/fichiers/` | `{ branche, conversation, reponse }` |
+| `decider({ accord })` | Léa ou Malik acceptent ou refusent une demande d'accord ; `accord` = `{ id, conversation, demande, statut }`, avec `statut` = `accepté` ou `refusé` | `{ branche, conversation, reponse }` |
 
-- `conversation` est un identifiant que le site garde dans la page et renvoie à chaque message. Avec Managed Agents, c'est l'identifiant de la **session**.
-- `reponse` est le texte affiché dans la bulle.
-- `branche` vaut `true` dès que l'agent répond.
+- `branche` : `false` tant que l'agent n'est pas branché, `true` ensuite, même quand il n'a pas pu répondre.
+- `conversation` : l'identifiant qui permet de retrouver la conversation chez OpenAI. La page le garde et le renvoie à chaque message. Il peut rester à `null` dans `ouvrir()`, s'il n'est connu qu'au premier message.
+- `reponse` : le texte à afficher dans la bulle, sans mise en forme. Pour `decider()`, `null` s'il n'y a rien à dire.
 
-Les routes `POST /api/support/ouverture`, `POST /api/support` et `POST /api/support/fichier` (dans `server.js`) et la bulle (`public/js/commun.js`) n'ont pas à changer.
+## Ce que le site fait déjà
 
-Pour un fichier, `joindre()` l'ajoute à la session en cours (la documentation de Managed Agents, page Files, explique comment ajouter un fichier à une session), puis demande à Croquette de le lire.
+- Il affiche les réponses dans la bulle. Elle attend aujourd'hui la réponse entière.
+- Dès que `branche` vaut `true`, il garde une copie de chaque échange, que l'équipe relit dans son espace.
+- Il note la décision de l'équipe avant d'appeler `decider()`. Si la fonction échoue, la demande redevient « en attente ». La réponse de `decider()` s'ajoute à la copie de la conversation, mais n'apparaît pas d'elle-même dans une bulle déjà ouverte.
 
-## Comment faire
+## Ce qu'il faut respecter
 
-1. **Une session par conversation**, créée dans `ouvrir()` : le conteneur de la session se prépare pendant que la famille écrit son premier message, et la première réponse arrive plus vite.
-2. Dans `repondre()`, envoyer le message de la famille à la session, attendre que l'agent ait fini, et renvoyer son texte.
-3. L'identifiant de l'agent et celui de l'environnement viennent de la Console ; les garder dans `.env`, à côté de la clé :
-
-   ```
-   ANTHROPIC_API_KEY=…
-   CROQUETTE_AGENT_ID=…
-   CROQUETTE_ENVIRONMENT_ID=…
-   ```
-
-   Le serveur lit `.env` tout seul (`node --env-file-if-exists=.env`). Le fichier n'est jamais versionné.
-4. Utiliser le SDK officiel `@anthropic-ai/sdk`, et vérifier dans la documentation de Managed Agents les noms exacts des méthodes et des événements : l'API est en bêta et bouge.
-5. Si l'agent ne répond pas (clé absente, erreur, délai dépassé), renvoyer un message poli avec le numéro de la pension, comme aujourd'hui. La bulle ne doit jamais rester bloquée.
-
-## Les outils de Croquette
-
-Quand Croquette doit lire ou modifier les données du site (places libres, réservations, séjours d'une famille), on lui donne des **outils personnalisés** dans la Console. Quand il les appelle, c'est le serveur qui les exécute, avec les routes de [le-projet.md](le-projet.md#lapi-du-site), puis renvoie le résultat à la session.
-
-- Ce que Croquette ne doit pas faire seul (confirmer un séjour, accorder une exception) passe par une **demande d'accord** à l'équipe (`accords`), que Léa ou Malik valident dans l'espace équipe.
+- La clé est dans `.env`, sous le nom `OPENAI_API_KEY`. L'identifiant de l'agent va à côté, sous le nom `CROQUETTE_AGENT_ID`. Le serveur lit `.env` au démarrage : le relancer après un changement.
+- La bulle ne reste jamais bloquée : clé absente, erreur ou réponse trop longue à venir, la famille reçoit un message poli avec le numéro de la pension.
+- Quand Croquette a besoin des données du site (places libres, séjours…), c'est le serveur qui va les chercher et qui les lui donne. L'agent ne touche pas au fichier de données.
+- Ce que Croquette ne fait pas seul (modifier ou annuler un séjour, accorder une remise) passe par une demande d'accord à l'équipe (`accords`, voir [donnees.md](donnees.md)).
 - Croquette ne valide jamais un carnet de vaccination : c'est l'équipe qui le fait.
 
-## La documentation
+## La documentation d'OpenAI
 
-- Vue d'ensemble : https://platform.claude.com/docs/en/managed-agents/overview
-- Démarrage rapide : https://platform.claude.com/docs/en/managed-agents/quickstart
-- Sessions : https://platform.claude.com/docs/en/managed-agents/sessions
-- Événements et streaming : https://platform.claude.com/docs/en/managed-agents/events-and-streaming
-- Fichiers : https://platform.claude.com/docs/en/managed-agents/files
-- Outils : https://platform.claude.com/docs/en/managed-agents/tools
-- Permissions : https://platform.claude.com/docs/en/managed-agents/permission-policies
+L'Agents API évolue vite : lire ces pages avant d'écrire le code, plutôt que de se fier à sa mémoire. Chacune se lit aussi en texte simple, en ajoutant `.md` à son adresse.
+
+- Vue d'ensemble : https://developers.openai.com/api/docs/guides/agents-api/overview
+- Démarrage rapide, avec les droits que la clé doit avoir : https://developers.openai.com/api/docs/guides/agents-api/quickstart
+- Réglages d'un agent : https://developers.openai.com/api/docs/guides/agents-api/configuration
+- Sessions : https://developers.openai.com/api/docs/guides/agents-api/sessions
+- Événements : https://developers.openai.com/api/docs/guides/agents-api/sessions/events
+- Fichiers : https://developers.openai.com/api/docs/guides/agents-api/environments/files
+- Fonctions, pour les données du site : https://developers.openai.com/api/docs/guides/agents-api/tools/functions
+- Erreurs : https://developers.openai.com/api/docs/guides/agents-api/errors

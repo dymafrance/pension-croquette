@@ -1,29 +1,42 @@
 # 🐾 La Pension Croquette
 
-Le petit site d'une pension pour chiens et chats, tenue par Léa et Malik. C'est le projet fil rouge de la formation Dyma sur la plateforme Claude : on y branche **Croquette**, un agent Claude qui répond aux familles.
+Le petit site d'une pension pour chiens et chats, tenue par Léa et Malik. C'est le projet fil rouge de la formation Dyma « La plateforme OpenAI » : on y branche **Croquette**, un agent qui répond aux familles.
 
 > La Pension Croquette, ses familles et ses pensionnaires sont inventés pour la formation.
 
 ## Le lancer
 
-Pas besoin de savoir coder : demandez-le à Claude Code, par exemple « lance le site de la pension ». Si vous préférez le faire vous-même, il faut [Node.js](https://nodejs.org) 22 ou plus récent, puis, dans ce dossier :
+Pas besoin de savoir coder : demandez à Codex d'installer le site et de vous donner la commande pour le lancer. Il faut [Node.js](https://nodejs.org) 22.9 ou plus récent. La première fois, dans ce dossier :
 
 ```bash
 npm install
-npm start
 ```
 
-Le site s'ouvre sur http://localhost:3000.
+Sous Windows, si PowerShell bloque `npm`, tapez `npm.cmd install` à la place.
+
+Puis, chaque fois que vous voulez l'ouvrir, dans votre terminal :
+
+```bash
+node --run start
+```
+
+Le site est alors sur http://localhost:3000, tant que le terminal reste ouvert. Pour l'arrêter : Ctrl+C. (`npm start` fait la même chose.)
+
+Il marche tel quel, sans clé et sans agent.
+
+## La clé d'API
+
+Elle ne sert qu'à partir du moment où l'on branche Croquette. Elle se range dans un fichier nommé `.env`, à la racine du projet, sous le nom `OPENAI_API_KEY` (le modèle est `.env.example`). Ce fichier reste sur votre ordinateur : il n'est jamais envoyé sur GitHub.
 
 ## Ce qu'il y a dedans
 
 - **Le site des familles** : accueil, tarifs, réservation, « Mon espace » avec les séjours et les nouvelles du soir.
-- **L'espace équipe** (`/equipe`) : le planning, les pensionnaires du jour, les demandes de séjour à confirmer.
-- **La bulle « Une question ? »**, en bas de chaque page : c'est là que Croquette répondra.
+- **L'espace équipe** (`/equipe`) : le planning, les pensionnaires du jour, les demandes de séjour à confirmer, les conversations de la bulle et les demandes d'accord.
+- **La bulle « Une question ? »**, en bas des pages des familles : c'est là que Croquette répondra. En attendant, elle donne le numéro de la pension.
 - **Les documents de la pension** (`documents/`) : règlement, tarifs, questions fréquentes.
 - **Les ressources** (`ressources/`) : le règlement en PDF et les carnets de vaccination des pensionnaires, à donner à Croquette ou à envoyer dans la bulle. Voir [ressources/README.md](ressources/README.md).
 
-Pour repartir de l'état de départ : `npm run reinitialiser`.
+Pour repartir de l'état de départ : `node --run reinitialiser`.
 
 ## Crédits
 

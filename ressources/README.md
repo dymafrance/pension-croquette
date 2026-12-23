@@ -1,6 +1,6 @@
 # Les ressources de la pension
 
-Des fichiers pour essayer Croquette : on les donne à l'agent dans la Claude Console, ou on les envoie dans la bulle « Une question ? » du site, comme le ferait une famille. Tout est inventé : la pension, les familles, les animaux et la clinique vétérinaire.
+Des fichiers pour essayer Croquette : on les donne à l'agent sur la plateforme OpenAI, ou on les envoie dans la bulle « Une question ? » du site, comme le ferait une famille. Tout est inventé : la pension, les familles, les animaux et la clinique vétérinaire.
 
 ## Le règlement
 
@@ -19,7 +19,7 @@ Chaque carnet existe en photo (`.jpg`, comme une famille le prendrait avec son t
 
 ## Les notes du jour
 
-Les notes de Léa et Malik sur la journée des pensionnaires, d'après lesquelles Croquette écrit les nouvelles du soir. Elles sont dans les données du site (`donnees/depart.json`, sur plusieurs jours) et dans l'espace équipe. Celles d'aujourd'hui, pour les donner à l'agent dans la Console :
+Les notes de Léa et Malik sur la journée des pensionnaires, d'après lesquelles Croquette écrit les nouvelles du soir. Elles sont dans les données du site (`donnees/depart.json`, sur plusieurs jours) et dans l'espace équipe. Celles d'aujourd'hui, pour les donner à l'agent sur la plateforme :
 
 - **Biscotte** (Léa) : « A couru après sa balle rouge tout l'après-midi, puis longue sieste au soleil devant le chalet. » Photo : `public/images/notes/biscotte.jpg`.
 - **Pistache** (Malik) : « Toujours un peu timide : il reste dans son panier et a peu mangé ce midi. Il ronronne quand Léa vient le voir. » Photo : `public/images/notes/pistache.jpg`.
