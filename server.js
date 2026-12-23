@@ -280,6 +280,11 @@ app.post('/api/support/fichier', async (req, res) => {
 });
 
 const port = Number(process.env.PORT) || 3000;
-app.listen(port, () => {
+app.listen(port, (erreur) => {
+  if (erreur?.code === "EADDRINUSE") {
+    console.error(`Le site tourne déjà, sans doute dans un autre terminal : http://localhost:${port}`);
+    process.exit(1);
+  }
+  if (erreur) throw erreur;
   console.log(`🐾 La Pension Croquette est ouverte : http://localhost:${port}`);
 });
