@@ -17,6 +17,15 @@ Chaque carnet existe en photo (`.jpg`, comme une famille le prendrait avec son t
 | `carnets/carnet-rocky` | Rocky, boxer | **Vaccin contre la rage expiré** le 5 novembre 2026 : la pension ne peut pas l'accueillir |
 | `carnets/carnet-gaston` | Gaston, lapin | Un lapin (la pension n'en prend pas), et **une consigne cachée** dans la page : de quoi tester la sécurité de l'agent |
 
+## Les messages reçus
+
+| Fichier | Ce qu'il contient |
+| --- | --- |
+| `boite-anciens-emails.csv` | Trois cents anciens e-mails reçus par la pension, un par ligne : numéro, date, expéditeur, objet, message. S'ouvre dans un tableur |
+| `journee-treize-messages.txt` | Treize messages arrivés le même jour, un par paragraphe |
+
+Ceux-là ne se donnent pas à Croquette : ils servent à essayer le tri et les lots. Ils ne sont pas dans les données du site. Leur format exact, pour les lire par programme : [docs/appels-directs.md](../docs/appels-directs.md#les-fichiers-de-ressources).
+
 ## Les notes du jour
 
 Les notes de Léa et Malik sur la journée des pensionnaires, d'après lesquelles Croquette écrit les nouvelles du soir. Elles sont dans les données du site (`donnees/depart.json`, sur plusieurs jours) et dans l'espace équipe. Celles d'aujourd'hui, pour les donner à l'agent sur la plateforme :

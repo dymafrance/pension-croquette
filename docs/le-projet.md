@@ -10,7 +10,7 @@ Ils vont dans un fichier `.env`, à la racine du projet. Le serveur le lit au d�
 
 | Nom | À quoi il sert |
 | --- | --- |
-| `OPENAI_API_KEY` | la clé d'API, pour parler à Croquette |
+| `OPENAI_API_KEY` | la clé d'API, pour parler à Croquette et pour les [appels directs](appels-directs.md) au modèle |
 | `CROQUETTE_AGENT_ID` | l'identifiant de l'agent, au moment de le brancher |
 | `SECRET_NOTES` | le secret demandé par `GET /api/notes` ; tant qu'il n'est pas défini, cette route est fermée |
 | `PORT` | pour changer le port du site (3000 si rien n'est précisé) |
@@ -47,7 +47,7 @@ Tout passe par `server.js`. Ce sont les routes que les outils de Croquette pourr
 | `GET /api/notes?date=AAAA-MM-JJ` | pour écrire les nouvelles du soir : les pensionnaires présents ce jour-là (aujourd'hui par défaut) et leurs notes, liste vide pour ceux qui n'en ont pas. Demande l'en-tête `Authorization: Bearer <SECRET_NOTES>` ; 401 si le secret est faux, 503 s'il n'est pas défini |
 | `GET /api/nouvelles` | les nouvelles du soir, vides au départ |
 | `POST /api/nouvelles` | écrire les nouvelles du jour d'un pensionnaire : `{ animal, texte, photo }`. Elles s'affichent dans l'espace de sa famille. Les écrire de nouveau le même jour remplace les premières |
-| `GET /api/conversations` | les conversations de la bulle, gardées dès que l'agent est branché |
+| `GET /api/conversations` | les conversations de la bulle, gardées dès que l'agent est branché (voir [donnees.md](donnees.md#les-conversations)) |
 | `GET /api/accords` | les demandes d'accord adressées à l'équipe |
 | `PATCH /api/accords/:id` | la décision de l'équipe, `{ statut }` : `accepté` ou `refusé`, transmise à `decider()` ; 409 si la demande a déjà reçu une réponse |
 | `POST /api/support/ouverture`, `POST /api/support`, `POST /api/support/fichier` | la bulle « Une question ? » : ouverture, message, photo ou PDF (voir [brancher-croquette.md](brancher-croquette.md)) |

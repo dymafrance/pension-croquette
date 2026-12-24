@@ -2,8 +2,8 @@ node_modules/
 # Les clés et les secrets : .env et toutes ses variantes, sauf le modèle vide
 .env*
 !.env.example
-# L'état du site change quand on l'utilise : il se recrée depuis donnees/depart.json
-donnees/etat.json
-# Les photos et PDF envoyés dans la bulle
-donnees/fichiers/
+# Tout ce que le site écrit en marchant (son état, les photos et PDF reçus, le suivi d'un lot…) :
+# seul l'état de départ est versionné
+donnees/*
+!donnees/depart.json
 .DS_Store

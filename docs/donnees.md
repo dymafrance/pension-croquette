@@ -1,6 +1,6 @@
 # Les données du site
 
-Tout est dans un fichier JSON : `donnees/etat.json`. Il n'est pas versionné : il se crée au premier lancement à partir de `donnees/depart.json`.
+Tout est dans un fichier JSON : `donnees/etat.json`. Il se crée au premier lancement à partir de `donnees/depart.json`, le seul fichier de ce dossier que Git garde. Ce que le site doit retenir d'autre, comme le suivi d'un lot, se range aussi dans `donnees/` : des noms de familles n'ont rien à faire dans Git.
 
 ## Repartir de zéro
 
@@ -8,7 +8,9 @@ Tout est dans un fichier JSON : `donnees/etat.json`. Il n'est pas versionné : i
 node --run reinitialiser
 ```
 
-Remet le site dans son état de départ : les séjours en cours, les demandes, les notes du jour. Les nouvelles, les conversations, les demandes d'accord et les fichiers reçus sont effacés. Les dates de `depart.json` sont des décalages en jours à partir d'aujourd'hui (`"debut": -1, "nuits": 7` : arrivé hier pour sept nuits), si bien que le site a toujours l'air « vivant », quel que soit le jour où on le lance.
+Remet le site dans son état de départ : les séjours en cours, les demandes, les notes du jour. Les nouvelles, les conversations, les demandes d'accord et les fichiers reçus sont effacés. Les dates de `depart.json` sont des décalages en jours à partir d'aujourd'hui (`"debut": -1, "nuits": 7` : arrivé hier pour sept nuits), si bien que le site a toujours l'air « vivant », quel que soit le jour où on le lance. Les autres fichiers de `donnees/` restent en place.
+
+Pour retirer seulement des messages d'essai, ne pas s'en servir : les vraies conversations partiraient avec. Marquer ces messages quand on les ajoute (`importe: true`, par exemple), puis n'enlever de `conversations` que ceux qui portent cette marque.
 
 ## Ce que contient `etat.json`
 
@@ -20,12 +22,26 @@ Remet le site dans son état de départ : les séjours en cours, les demandes, l
 | `sejours` | `id`, `animal`, `du`, `au` (jour du départ, non compté comme nuit), `statut` (`en attente`, `confirmé`, `refusé`, `annulé`, `terminé`) |
 | `notes` | notes de l'équipe sur la journée d'un animal : `animal`, `date`, `auteur`, `texte`, `photo` |
 | `nouvelles` | nouvelles du soir envoyées aux familles : `id`, `animal`, `date`, `texte`, `photo` ; une seule par animal et par jour |
-| `conversations` | copie des conversations de la bulle, pour l'espace équipe : `id` (celui que renvoie `serveur/support.js`), `messages` (`qui` : `famille` ou `pension`, `texte`, `date`) et, plus tard, `resume`, affiché à la place du premier message |
+| `conversations` | copie des conversations de la bulle, pour l'espace équipe : `id` (celui que renvoie `serveur/support.js`), `messages` (`qui` : `famille` ou `pension`, `texte`, `date`) et des champs ajoutés plus tard (voir [Les conversations](#les-conversations)) |
 | `accords` | demandes d'accord adressées à l'équipe (une annulation, un geste commercial…) : `id`, `conversation`, `demande` (le texte lu par l'équipe), `statut` (`en attente`, `accepté`, `refusé`) |
 
 Les trois dernières listes sont vides au départ, et le restent tant que Croquette n'est pas branché : elles se remplissent au fil de la formation.
 
 Les photos et PDF envoyés dans la bulle sont enregistrés dans `donnees/fichiers/` (non versionné, vidé par `node --run reinitialiser`).
+
+## Les conversations
+
+Ces champs s'ajoutent à mesure que le site évolue. Ils peuvent manquer, surtout dans les conversations les plus anciennes : ne jamais compter dessus, et regarder dans `server.js` lesquels existent déjà et sous quel nom.
+
+| Champ | Contenu |
+| --- | --- |
+| `session` | le numéro de la session chez OpenAI, quand il n'est pas le même que `id`. Pour un message qui n'est pas passé par Croquette, écrire `session: null` : sans ce champ, la page de l'équipe peut prendre `id` pour un numéro d'OpenAI |
+| `navigateur` | l'empreinte du navigateur de la famille, pour lui rendre sa conversation et elle seule. Une conversation sans `navigateur` reste invisible pour les familles : seule l'équipe la voit. Ne pas l'envoyer aux pages |
+| `photo` | dans un message : le nom du fichier reçu, rangé dans `donnees/fichiers/` |
+| `resume` | le résumé pour l'équipe. La page l'affiche déjà, à la place du premier message, qui ne se lit plus qu'en dépliant la conversation |
+| `tri` | la place du tri : `sujet`, `urgence`, `danger`, et le message sur lequel il porte |
+
+`GET /api/conversations` peut ne rendre que les champs qu'elle nomme. Un champ ajouté dans les données n'arrive sur la page de l'équipe que si cette route le laisse passer.
 
 ## Les pensionnaires de départ
 

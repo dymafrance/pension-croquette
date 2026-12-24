@@ -34,9 +34,9 @@ Elle ne sert qu'à partir du moment où l'on branche Croquette. Elle se range da
 - **L'espace équipe** (`/equipe`) : le planning, les pensionnaires du jour, les demandes de séjour à confirmer, les conversations de la bulle et les demandes d'accord.
 - **La bulle « Une question ? »**, en bas des pages des familles : c'est là que Croquette répondra. En attendant, elle donne le numéro de la pension.
 - **Les documents de la pension** (`documents/`) : règlement, tarifs, questions fréquentes.
-- **Les ressources** (`ressources/`) : le règlement en PDF et les carnets de vaccination des pensionnaires, à donner à Croquette ou à envoyer dans la bulle. Voir [ressources/README.md](ressources/README.md).
+- **Les ressources** (`ressources/`) : le règlement en PDF et les carnets de vaccination des pensionnaires, à donner à Croquette ou à envoyer dans la bulle, et des messages reçus par la pension. Voir [ressources/README.md](ressources/README.md).
 
-Pour repartir de l'état de départ : `node --run reinitialiser`.
+Pour repartir de l'état de départ : `node --run reinitialiser`. Les séjours, les notes et les conversations ajoutés depuis sont effacés.
 
 ## Crédits
 

@@ -7,7 +7,7 @@ La personne qui te parle n'est souvent pas développeuse : explique ce que tu fa
 - Installer : `npm install`, une seule fois (sous Windows, `npm.cmd install` si PowerShell bloque `npm`).
 - Lancer : `node --run start`, puis ouvrir http://localhost:3000. Aucune clé n'est nécessaire. `npm start` fait la même chose.
 - C'est la personne qui lance le site, dans son terminal, pour qu'il reste ouvert. Toi, installe-le, vérifie qu'il démarre, arrête-le, puis donne-lui la commande et le dossier où la taper.
-- Remettre les données de départ : `node --run reinitialiser`.
+- Remettre les données de départ : `node --run reinitialiser`. Tout ce qui a été ajouté est effacé, conversations comprises : ne pas s'en servir pour retirer quelques messages d'essai (voir [docs/donnees.md](docs/donnees.md)).
 - Ce que fait le site, ses pages et son API : [docs/le-projet.md](docs/le-projet.md).
 - Les données : [docs/donnees.md](docs/donnees.md).
 - Les règles de la pension (espèces, vaccins, annulation, tarifs) : `documents/`. Le code ne les contredit jamais.
@@ -15,6 +15,7 @@ La personne qui te parle n'est souvent pas développeuse : explique ce que tu fa
 Règles :
 
 - La clé d'API va dans le fichier `.env`, à la racine, sous le nom `OPENAI_API_KEY` (modèle : `.env.example`). Pas dans `.env.local` : le site ne lit que `.env`. Jamais de clé dans le code, dans une page ou dans un message.
-- L'agent Croquette n'est pas encore branché, et c'est normal : la bulle « Une question ? » donne un numéro de téléphone. Le brancher est une étape à part, à faire seulement quand on te le demande. Installer le site ou ranger la clé ne le demande pas. Le moment venu, lire [docs/brancher-croquette.md](docs/brancher-croquette.md).
+- Tant que l'agent Croquette n'est pas branché, la bulle « Une question ? » donne un numéro de téléphone, et c'est normal. Le brancher est une étape à part, à faire seulement quand on te le demande. Installer le site ou ranger la clé ne le demande pas. Le moment venu, lire [docs/brancher-croquette.md](docs/brancher-croquette.md). `serveur/support.js` dit s'il est déjà branché : dans ce cas, garder ce qui marche, sans créer d'autre agent.
+- Résumer, trier ou traiter des messages par lot se fait sans Croquette, par un appel direct au modèle. Quand on te le demande, lire [docs/appels-directs.md](docs/appels-directs.md).
 - Garder le style existant (`public/css/style.css`) et les pages sans framework.
 - Ne pas modifier `donnees/depart.json` sans le dire : c'est l'état de départ des leçons.
