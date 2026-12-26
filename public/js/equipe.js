@@ -42,7 +42,7 @@ async function demandes() {
           (s) => `
         <div class="ligne-demande">
           <div><strong>${echapper(s.animal.nom)}</strong> ${s.animal.carnet === 'vérifié' ? '' : '<span class="puce attention">Carnet à envoyer</span>'}<br><span class="discret petit">${periode(s.du, s.au)}</span></div>
-          <div class="actions"><button class="bouton menthe petit" data-id="${s.id}" data-statut="confirmé">Confirmer</button><button class="bouton doux petit" data-id="${s.id}" data-statut="refusé">Refuser</button></div>
+          <div class="actions">${s.animal.carnet === 'vérifié' ? '' : `<button class="bouton doux petit" data-animal="${echapper(s.animal.id)}">Carnet vérifié</button>`}<button class="bouton menthe petit" data-id="${s.id}" data-statut="confirmé">Confirmer</button><button class="bouton doux petit" data-id="${s.id}" data-statut="refusé">Refuser</button></div>
         </div>`,
         )
         .join('')
@@ -52,6 +52,15 @@ async function demandes() {
       await api(`/api/sejours/${b.dataset.id}`, { method: 'PATCH', body: { statut: b.dataset.statut } });
       demandes();
       planning();
+    }),
+  );
+  zone.querySelectorAll('button[data-animal]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      let erreur = null;
+      await api(`/api/animaux/${encodeURIComponent(b.dataset.animal)}`, { method: 'PATCH', body: { carnet: 'vérifié' } }).catch((e) => { erreur = e.message; });
+      await demandes();
+      if (erreur) zone.insertAdjacentHTML('beforeend', `<div class="message-retour visible non">${echapper(erreur)}</div>`);
     }),
   );
 }

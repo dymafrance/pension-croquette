@@ -40,6 +40,7 @@ Tout passe par `server.js`. Ce sont les routes que les outils de Croquette pourr
 | `GET /api/places-libres?espece=chien&du=AAAA-MM-JJ&au=AAAA-MM-JJ` | `libre` et la liste des nuits complètes |
 | `POST /api/reservations` | nouvelle demande de séjour (statut « en attente ») ; 409 si complet |
 | `PATCH /api/sejours/:id` | confirmer, refuser ou annuler un séjour (réservé à l'équipe) |
+| `PATCH /api/animaux/:id` | marquer le carnet d'un animal, `{ carnet }` : `vérifié` ou `à envoyer` (réservé à l'équipe) |
 | `GET /api/sejours?statut=…` | séjours, filtrés par statut |
 | `GET /api/planning?jours=14` | occupation chiens et chats, jour par jour |
 | `GET /api/presents` | pensionnaires présents aujourd'hui, avec les notes du jour |

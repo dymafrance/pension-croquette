@@ -23,7 +23,7 @@ Pour retirer seulement des messages d'essai, ne pas s'en servir : les vraies con
 | `notes` | notes de l'équipe sur la journée d'un animal : `animal`, `date`, `auteur`, `texte`, `photo` |
 | `nouvelles` | nouvelles du soir envoyées aux familles : `id`, `animal`, `date`, `texte`, `photo` ; une seule par animal et par jour |
 | `conversations` | copie des conversations de la bulle, pour l'espace équipe : `id` (celui que renvoie `serveur/support.js`), `messages` (`qui` : `famille` ou `pension`, `texte`, `date`) et des champs ajoutés plus tard (voir [Les conversations](#les-conversations)) |
-| `accords` | demandes d'accord adressées à l'équipe (une annulation, un geste commercial…) : `id`, `conversation`, `demande` (le texte lu par l'équipe), `statut` (`en attente`, `accepté`, `refusé`) |
+| `accords` | demandes d'accord adressées à l'équipe (une annulation, un geste commercial…) : `id`, `conversation`, `demande` (le texte lu par l'équipe), `statut` (`en attente`, `accepté`, `refusé`) ; quand Croquette les crée : `sejour` (son `id`) et `geste` (`annuler`, `remise`) |
 
 Les trois dernières listes sont vides au départ, et le restent tant que Croquette n'est pas branché : elles se remplissent au fil de la formation.
 
@@ -38,6 +38,7 @@ Ces champs s'ajoutent à mesure que le site évolue. Ils peuvent manquer, surtou
 | `session` | le numéro de la session chez OpenAI, quand il n'est pas le même que `id`. Pour un message qui n'est pas passé par Croquette, écrire `session: null` : sans ce champ, la page de l'équipe peut prendre `id` pour un numéro d'OpenAI |
 | `navigateur` | l'empreinte du navigateur de la famille, pour lui rendre sa conversation et elle seule. Une conversation sans `navigateur` reste invisible pour les familles : seule l'équipe la voit. Ne pas l'envoyer aux pages |
 | `photo` | dans un message : le nom du fichier reçu, rangé dans `donnees/fichiers/` |
+| `decision` | dans un message de la pension qui annonce une décision de l'équipe : l'`id` de la demande d'accord. La bulle ouverte sait ainsi quelles annonces elle montre déjà |
 | `resume` | le résumé pour l'équipe. La page l'affiche déjà, à la place du premier message, qui ne se lit plus qu'en dépliant la conversation |
 | `tri` | la place du tri : `sujet`, `urgence`, `danger`, et le message sur lequel il porte |
 

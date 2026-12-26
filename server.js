@@ -98,7 +98,9 @@ app.post('/api/reservations', (req, res) => {
   if (!animal) {
     if (!nouvelAnimal?.nom) return res.status(400).json({ erreur: 'Indiquez le nom de votre animal.' });
     if (!['chien', 'chat'].includes(nouvelAnimal.espece)) return res.status(400).json({ erreur: 'La pension accueille seulement les chiens et les chats.' });
-    animal = { id: nouvelId('animal'), photo: null, carnet: 'à envoyer', ...nouvelAnimal, famille: famille.id };
+    // Rien d'autre n'est gardé de ce qu'envoie la page : c'est l'équipe qui dit qu'un carnet est vérifié.
+    const { nom, espece, race } = nouvelAnimal;
+    animal = { id: nouvelId('animal'), photo: null, carnet: 'à envoyer', nom, espece, race, famille: famille.id };
     etat.animaux.push(animal);
   }
 
@@ -122,6 +124,17 @@ app.patch('/api/sejours/:id', (req, res) => {
 });
 
 // --- L'espace de l'équipe ---
+
+// Léa ou Malik ont regardé le carnet de vaccination d'un animal.
+app.patch('/api/animaux/:id', (req, res) => {
+  const etat = lire();
+  const animal = animalDe(etat, req.params.id);
+  if (!animal) return res.status(404).json({ erreur: 'Animal inconnu' });
+  if (!['vérifié', 'à envoyer'].includes(req.body?.carnet)) return res.status(400).json({ erreur: 'Carnet invalide' });
+  animal.carnet = req.body.carnet;
+  ecrire(etat);
+  res.json(animal);
+});
 
 app.get('/api/sejours', (req, res) => {
   const etat = lire();
