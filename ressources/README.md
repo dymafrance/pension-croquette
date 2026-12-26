@@ -6,6 +6,10 @@ Des fichiers pour essayer Croquette : on les donne à l'agent sur la plateforme 
 
 `reglement.pdf` : le règlement de la pension, mis en page. Le même texte est dans `documents/reglement.md`, avec les tarifs (`documents/tarifs.md`) et les questions fréquentes (`documents/faq.md`).
 
+## Le guide de la maison
+
+`guide-de-la-maison.pdf` : trente pages écrites pour l'équipe (journée type, repas, promenades, animaux âgés, météo, incidents, ménage, départs). Il sert à essayer la recherche dans un long document, sur la plateforme OpenAI. Il ne se colle pas dans les consignes de Croquette.
+
 ## Les carnets de vaccination
 
 Chaque carnet existe en photo (`.jpg`, comme une famille le prendrait avec son téléphone) et en scan (`.pdf`).

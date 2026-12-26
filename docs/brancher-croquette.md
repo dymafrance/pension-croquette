@@ -53,6 +53,24 @@ D'abord dans `serveur/support.js`. Le direct et la reprise d'une conversation de
 - Aujourd'hui, `ouvrir()` ne reçoit pas de numéro et ne rend pas les messages passés, et la page oublie la conversation dès qu'on en change : les trois sont à ajouter.
 - La page ne reçoit que sa propre conversation. Ne jamais servir `/api/conversations` à une famille : cette liste contient les échanges de tout le monde.
 
+## La mémoire d'une famille
+
+- Une mémoire (`memory`) par famille, créée à son premier message, jamais avant. Son numéro se range sur la famille, dans `donnees/etat.json`, et ne part dans aucune page. Or `GET /api/familles` et `GET /api/familles/:id` rendent la famille entière : l'en retirer. Et `POST /api/reservations` recopie dans une nouvelle famille tout ce que la page envoie : n'en garder que `contact` et `email`.
+- Un magasin de mémoire ne se supprime pas par l'API d'OpenAI : ne pas en créer pour un test, et ne jamais ouvrir l'outil `memory` sans `store_id`, il en naîtrait un par session. Sa création ne se relance pas toute seule (`maxRetries: 0`), et deux premiers messages envoyés en même temps par une famille, depuis deux appareils, n'en créent qu'un. Son nom ne dit pas la famille : `pension-` et un numéro au hasard.
+- Elle s'attache à l'ouverture de chaque session, y compris celle qui en remplace une perdue, jamais à l'agent, que toutes les familles partagent. Donner `agent.tools` à côté de `agent_id` remplace la liste : reprendre celle de l'agent, lue chez OpenAI, et y ajouter la mémoire.
+- La famille est celle choisie dans « Mon espace ». Aujourd'hui, la page prend d'office la première de la liste et la garde dans le navigateur (`sessionStorage`), et la bulle n'en dit rien au serveur. La liste doit s'ouvrir sur « Choisissez votre famille », et la bulle envoyer la famille choisie, que le serveur vérifie. Sans choix, pas de mémoire.
+- Changer de famille, c'est changer de conversation : une conversation se retrouve par le navigateur et la famille, pas par le navigateur seul.
+- Les consignes de l'outil (`instructions`) remplacent celles d'OpenAI pour cette session seulement : les redonner à chaque ouverture. **Elles sont obligatoires** : avec celles d'OpenAI, Croquette n'ouvre pas ses notes. Elles disent au moins : « Avant de répondre, cherche dans tes notes ce que tu sais déjà de cet animal. Garde seulement ce qui servira au prochain séjour : son nom, ses allergies, son régime, ses peurs, ses habitudes. Une information par ligne, chacune sur la sienne. Quand la famille corrige, corrige la note. Une allergie se fait confirmer à chaque nouveau séjour. Ne note jamais ce qui concerne les personnes : santé, adresse, téléphone, paiement. »
+- `node --run reinitialiser` efface les numéros, pas les mémoires : Croquette repart sans rien savoir de personne, et les anciennes restent chez OpenAI.
+
+## Les nouvelles du soir
+
+- La façon de les écrire est une skill, dans `skills/nouvelles-du-soir/` : un fichier `SKILL.md`, qui commence par son `name` (celui du dossier) et sa `description`. La personne la dépose dans Storage, puis le site la cite par son numéro, rangé dans `.env` sous le nom `NOUVELLES_SKILL_ID`. La clé du site sait lire la liste des skills : chercher le numéro par le nom exact, `nouvelles-du-soir`, et le demander à la personne seulement si la lecture est refusée.
+- Une session à part, une seule par soir pour tous les pensionnaires présents : agent Croquette, `environment` de type `openai_hosted`, modèle d'environnement « Bureau de Croquette » (`environment_template_id`), `container_size: "small"`, la skill dans `environment.skills` (`type: "skill_reference"`), un budget de dix centimes (`spend_control`). Le reste vient du modèle, réseau fermé compris. Aucune mémoire de famille. La bulle, elle, reste sans machine.
+- Donner la skill ne suffit pas, Croquette ne l'ouvre pas de lui-même : le message du site commence par « Sers-toi de la skill nouvelles-du-soir. » Il demande aussi les textes dans la réponse, sinon Croquette les range dans un fichier de sa machine, que le site ne voit pas.
+- Les notes du jour se lisent dans le serveur, avec `presentsLe()` : `GET /api/notes` demande un secret que la page de l'équipe n'a pas.
+- Un petit mot par pensionnaire, pas par famille : deux animaux peuvent avoir la même. L'équipe relit et peut corriger avant l'envoi, qui passe par `POST /api/nouvelles`, un appel par animal ; un second envoi le même jour remplace le premier. La photo est celle d'une note du jour, quand l'une d'elles en a une : celles ajoutées sur la page de l'équipe n'en ont pas.
+
 ## La documentation d'OpenAI
 
 L'Agents API évolue vite : lire ces pages avant d'écrire le code, plutôt que de se fier à sa mémoire. Chacune se lit aussi en texte simple, en ajoutant `.md` à son adresse.
@@ -64,5 +82,8 @@ L'Agents API évolue vite : lire ces pages avant d'écrire le code, plutôt que 
 - Sessions déjà ouvertes, les retrouver et les gérer : https://developers.openai.com/api/docs/guides/agents-api/sessions/manage
 - Événements : https://developers.openai.com/api/docs/guides/agents-api/sessions/events
 - Fichiers déposés dans la machine de l'agent (pas pour une photo de la bulle) : https://developers.openai.com/api/docs/guides/agents-api/environments/files
+- Mémoire (« memory »), une par famille : https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history
+- Machine hébergée par OpenAI, pour les nouvelles du soir : https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted
+- Skills : https://developers.openai.com/api/docs/guides/tools-skills. Cette page décrit une autre façon de les donner à un agent (`capability_directories`) ; la référence accepte `skill_reference` à l'ouverture d'une session : https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create
 - Fonctions, pour les données du site : https://developers.openai.com/api/docs/guides/agents-api/tools/functions
 - Erreurs : https://developers.openai.com/api/docs/guides/agents-api/errors
