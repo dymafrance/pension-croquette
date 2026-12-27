@@ -12,6 +12,16 @@ Remet le site dans son état de départ : les séjours en cours, les demandes, l
 
 Pour retirer seulement des messages d'essai, ne pas s'en servir : les vraies conversations partiraient avec. Marquer ces messages quand on les ajoute (`importe: true`, par exemple), puis n'enlever de `conversations` que ceux qui portent cette marque.
 
+## Rajeunir les séjours
+
+```bash
+node --run rajeunir
+```
+
+Les dates sont fixées au premier lancement : au bout d'une semaine, plus personne n'est au jardin. Cette commande remet dans le présent les séjours de départ et leurs notes : les pensionnaires présents, la demande de Rocky (si l'équipe n'y a pas encore répondu), la semaine où les chiens sont complets. Elle évite les séjours ajoutés depuis, quitte à décaler les siens de quelques jours, et ne touche à rien d'autre : ni conversations, ni familles et leur mémoire, ni accords, ni nouvelles. L'état d'avant est copié dans `donnees/etat-avant-….json`. La relancer le même jour ne change rien, et le site peut rester ouvert : recharger la page suffit.
+
+Dans un site plus ancien, qui n'a pas la commande : ajouter le seul fichier `scripts/rajeunir.js` du dépôt public, puis `node scripts/rajeunir.js`.
+
 ## Ce que contient `etat.json`
 
 | Clé | Contenu |

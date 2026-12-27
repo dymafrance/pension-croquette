@@ -38,6 +38,10 @@ Elle ne sert qu'à partir du moment où l'on branche Croquette. Elle se range da
 
 Pour repartir de l'état de départ : `node --run reinitialiser`. Les séjours, les notes et les conversations ajoutés depuis sont effacés.
 
+## Plus personne au jardin ?
+
+Les séjours ont des dates fixes, qui finissent par passer. `node --run rajeunir` les remet dans le présent, avec les notes du jour, sans effacer vos conversations, vos séjours ni la mémoire des familles.
+
 ## Crédits
 
 - Photos des pensionnaires et du jardin : générées par IA pour Dyma. Carnets de vaccination : fictifs, mis en page pour Dyma.
