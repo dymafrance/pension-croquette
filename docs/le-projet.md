@@ -52,6 +52,8 @@ Tout passe par `server.js`. Ce sont les routes que les outils de Croquette pourr
 | `GET /api/accords` | les demandes d'accord adressées à l'équipe |
 | `PATCH /api/accords/:id` | la décision de l'équipe, `{ statut }` : `accepté` ou `refusé`, transmise à `decider()` ; 409 si la demande a déjà reçu une réponse |
 | `POST /api/support/ouverture`, `POST /api/support`, `POST /api/support/fichier` | la bulle « Une question ? » : ouverture, message, photo ou PDF (voir [brancher-croquette.md](brancher-croquette.md)) |
+| `POST /api/voix` | ouvrir une conversation parlée ; rend la réponse de connexion et un numéro pour raccrocher, jamais la clé. Ajoutée au chapitre de la voix (voir [brancher-croquette.md](brancher-croquette.md#parler-à-croquette)) |
+| `POST /api/voix/fin` | raccrocher, au bouton ou quand la page se ferme. Ajoutée au chapitre de la voix |
 
 L'espace équipe et l'API n'ont pas de mot de passe, sauf `GET /api/notes` : c'est un site de démonstration, avec des familles inventées.
 

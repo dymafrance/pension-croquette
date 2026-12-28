@@ -2,7 +2,7 @@
 
 À lire seulement quand on demande de brancher l'agent. Jusque-là, la bulle « Une question ? » donne le numéro de la pension, et c'est normal.
 
-Croquette est un agent créé sur la [plateforme OpenAI](https://platform.openai.com/agents), avec l'Agents API. Le site lui parle depuis son serveur, jamais depuis le navigateur : tout ce qui arrive dans une page peut être lu par n'importe qui, la clé d'API aussi.
+Croquette est un agent créé sur la [plateforme OpenAI](https://platform.openai.com/agents), avec l'Agents API. Le site lui parle depuis son serveur, jamais depuis le navigateur (pour la voix, seul le son passe directement, voir « Parler à Croquette ») : tout ce qui arrive dans une page peut être lu par n'importe qui, la clé d'API aussi.
 
 ## Où se branche l'agent
 
@@ -86,6 +86,47 @@ D'abord dans `serveur/support.js`. Le direct et la reprise d'une conversation de
 - **La bulle ouverte se met à jour seule.** Toutes les cinq secondes environ, elle redemande sa conversation par la route qui sert déjà à la reprendre, et ajoute seulement les annonces qu'elle n'a pas encore : chacune porte le numéro de la demande d'accord (`decision`, voir [donnees.md](donnees.md#les-conversations)). Elle ne touche pas au message en cours de frappe, et attend quand une réponse arrive ou que la page est cachée. Une bulle fermée montre l'annonce à sa réouverture. La page de l'équipe relit de même ses demandes d'accord.
 - Les consignes de l'agent disent encore qu'il n'a pas accès au planning. Elles se changent sur la plateforme, pas dans le site : le rappeler à la personne à la fin.
 
+## Parler à Croquette
+
+- La voix écoute et parle, Croquette travaille. La voix est un modèle GPT-Live, le plus récent de la documentation. Elle passe la main à Croquette (`delegation: { type: 'client' }`), par la même fonction `repondre()` que la bulle : même agent, mêmes outils, même mémoire. Ne pas créer un autre agent, ni donner les fonctions du site à la voix.
+- Le code du serveur va dans un fichier à part, `serveur/voix.js`. La page prépare la connexion (WebRTC) et l'envoie à `POST /api/voix`, avec la famille choisie, que le serveur vérifie. Le serveur ouvre la conversation avec la clé (`client.live.create`, `maxRetries: 0`) et rend seulement la réponse de connexion (`transport.sdp`) et un numéro à lui, pour raccrocher. Le son circule ensuite entre la page et OpenAI. La clé ne va jamais dans la page, et il n'y a pas de clé temporaire à demander : cela, c'est l'API Realtime.
+- La page n'envoie aucune commande à la voix : `client: { data_channel: { allowed_client_events: [] } }`. Le serveur se branche aussitôt sur la même conversation (« sideband » : `SidebandWS`, de `openai/resources/live/sideband/ws`, avec le paquet `ws` à installer). C'est lui qui reçoit les demandes, rend les réponses et raccroche. À chaque branchement, OpenAI rejoue les trois dernières secondes : ignorer un `event_id` déjà vu. Le son passe aussi par là (`session.input_audio.append`, `session.output_audio.delta`) : ne pas le garder.
+- L'événement `session.delegation.created` ne contient pas la question. Garder ce qui se dit (`session.input_transcript.delta`, `session.output_transcript.delta`) ; la fin d'une phrase arrive juste avant la demande, ou en même temps, parfois sans son point d'interrogation : attendre une demi-seconde sans nouveau morceau. Écrire alors à Croquette : « La famille te parle à voix haute. Transcription automatique, elle peut contenir des erreurs : », puis ce qui s'est dit depuis la dernière fois, en marquant qui parle, la famille ou la voix, puis « Réponds à la dernière demande en deux phrases au plus, sans salutation ni ligne récapitulative. Si une date ou un nom n'est pas clair, demande. » Ce message ne se copie pas dans la bulle.
+- Rendre sa réponse par `session.commentary.append`, avec le numéro de la demande (`delegation_id`, lu dans `delegation.id`), en 500 jetons au plus, soit environ 1 500 caractères : deux phrases tiennent toujours, ne pas les remplacer par un renvoi à la bulle. La voix la reformule : écrire les faits simplement (« Demande envoyée. Pas encore confirmée : Léa ou Malik doivent le faire. »).
+- Une seule demande à la fois par conversation. Si la famille parle pendant que Croquette travaille, ajouter la suite au message suivant. Ne jamais relancer un travail déjà parti : couper la parole ne l'arrête pas. Si Croquette met plus de 30 secondes, faire dire une fois à la voix qu'il regarde encore. S'il ne répond pas, le dire et donner le numéro de la pension. Si la famille raccroche avant sa réponse, l'écrire quand même dans la bulle et dans la copie de l'équipe.
+- Le bouton « Parler à Croquette » est dans la bulle, à côté de l'écrit, jamais à sa place. La conversation est celle de la bulle : on peut parler, puis continuer par écrit. Ce que dit la famille et ce que dit la voix s'écrivent dans la bulle et dans la copie de l'équipe, avec la marque `voix` (voir [donnees.md](donnees.md#les-conversations)).
+- **Un seul message par prise de parole.** Les mots arrivent un par un, au rythme de la voix, avec des trous de plus d'une demi-seconde au milieu d'une phrase : tant que la même personne continue, compléter son message, dans la bulle comme dans la copie, au lieu d'en ouvrir un autre. Un mot de la voix pendant que la famille parle ne coupe pas la phrase de la famille en deux, et inversement. La réponse donnée après le travail de Croquette commence un nouveau message. La demi-seconde d'attente, plus haut, ne sert qu'à la question envoyée à Croquette.
+- **Le site raccroche** : au bouton « Raccrocher », quand la page se ferme (`POST /api/voix/fin`), et après trois minutes, sauf si Croquette est en train de répondre, avec quatre minutes au plus. C'est le serveur qui compte. OpenAI n'a pas de budget pour la voix, et le silence se paie. **Fermer l'onglet ne raccroche pas** : OpenAI garde la conversation ouverte et continue de la compter. La page prévient donc le serveur en partant (`pagehide`, avec `navigator.sendBeacon`), et le compte du serveur reste le vrai filet : ce message peut se perdre. Fermer par `session.close` et attendre `session.closed`, qui arrive en moins d'une seconde ; s'il n'arrive pas en quelques secondes, `client.live.sessions.hangup()`. C'est la seule preuve que c'est fermé : avec `store: false`, la page Logs d'OpenAI ne montre pas la conversation. Raccrocher aussi quand le site s'arrête.
+- Mise en veille après 60 secondes sans parole (`wake_policy: { type: 'speech' }`, `idle_timeout_s: 60`), pas moins : en veille, la voix attend que la famille reparle, et Croquette met de 7 secondes pour un tarif à 20 secondes quand il se sert d'un outil. Une seule conversation parlée à la fois par famille, et trois pour tout le site.
+- Le micro se demande au clic, jamais à l'ouverture de la page, avec la suppression d'écho (`echoCancellation: true`). Un refus du micro s'explique en une phrase et laisse la bulle utilisable. Si le navigateur bloque le son, montrer le lecteur.
+- Une ouverture refusée ne se relance pas. Un 403 veut dire que la clé n'a pas le droit « Live » : le dire à la personne. La famille, elle, lit que la voix n'est pas disponible, et peut écrire.
+- Pas d'enregistrement du son (`store: false`). La page dit que la voix est générée par une IA.
+- Voix : `sillage` (`audio: { output: { voice: 'sillage' } }`). Ses consignes (`instructions`) sont dans `serveur/voix.js`, courtes ; celles de Croquette ne changent pas.
+- Noter dans le journal du serveur la durée de chaque conversation (`usage.seconds`, dans `session.closed` ; s'il n'est pas venu, la durée mesurée par le serveur), sans ce qui s'est dit. Une conversation plus courte est comptée 15 secondes.
+
+Les consignes de la voix. Les titres en anglais sont ceux que la documentation demande de garder :
+
+```
+Tu es la voix de Croquette, l'assistant de la Pension Croquette, une pension pour chiens et chats. Parle français, sauf si la famille demande une autre langue. Vouvoie. Fais des phrases courtes, une question à la fois. Si on te le demande, dis que ta voix est générée par une IA.
+
+Backchannel policy: Ne dis rien pendant que la famille parle, même pas « mm ».
+
+Interruption policy: Quand la famille te coupe, arrête-toi tout de suite et écoute jusqu'au bout. Réponds à sa dernière demande.
+
+Delegation policy:
+Backend tools:
+- Croquette : connaît les tarifs, les horaires et le règlement, regarde les places libres, envoie une demande de séjour, transmet à l'équipe une annulation ou une remise.
+Delegate to the backend when:
+- La question touche à la pension, à un séjour ou à un animal, même si tu crois connaître la réponse.
+- La famille répond à une question de Croquette, corrige une date ou un nom, ou donne son accord pour envoyer une demande.
+Do not delegate when:
+- La famille te salue, te remercie, te dit au revoir ou te fait répéter.
+- Tu n'as pas compris : demande-lui de redire.
+Passe la main avant de répondre, et dis seulement que tu regardes. Ne devine jamais un prix, une place ou une date, et ne dis pas que c'est fait avant de l'avoir reçu.
+
+Quand la réponse arrive, donne-la sans rien ajouter. Les prix et les dates se disent exactement comme tu les reçois. Une demande de séjour est « envoyée » : ne dis jamais « réservé » ni « confirmé », sauf si la réponse le dit.
+```
+
 ## Les nouvelles du soir
 
 - La façon de les écrire est une skill, dans `skills/nouvelles-du-soir/` : un fichier `SKILL.md`, qui commence par son `name` (celui du dossier) et sa `description`. La personne la dépose dans Storage, puis le site la cite par son numéro, rangé dans `.env` sous le nom `NOUVELLES_SKILL_ID`. La clé du site sait lire la liste des skills : chercher le numéro par le nom exact, `nouvelles-du-soir`, et le demander à la personne seulement si la lecture est refusée.
@@ -109,4 +150,10 @@ L'Agents API évolue vite : lire ces pages avant d'écrire le code, plutôt que 
 - Machine hébergée par OpenAI, pour les nouvelles du soir : https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted
 - Skills : https://developers.openai.com/api/docs/guides/tools-skills. Cette page décrit une autre façon de les donner à un agent (`capability_directories`) ; la référence accepte `skill_reference` à l'ouverture d'une session : https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create
 - Fonctions, pour les données du site : https://developers.openai.com/api/docs/guides/agents-api/tools/functions
+- Voix, vue d'ensemble : https://developers.openai.com/api/docs/guides/live
+- Voix, connexion depuis une page : https://developers.openai.com/api/docs/guides/voice-webrtc?api=live (en texte simple : `voice-webrtc.md?api=live`)
+- Voix, passer la main à un agent : https://developers.openai.com/api/docs/guides/live-delegation
+- Voix, contrôle par le serveur : https://developers.openai.com/api/docs/guides/voice-server-controls?api=live
+- Voix, réglages, veille et fermeture : https://developers.openai.com/api/docs/guides/live-conversations
+- Voix, écrire ses consignes : https://developers.openai.com/api/docs/guides/live-prompting
 - Erreurs : https://developers.openai.com/api/docs/guides/agents-api/errors

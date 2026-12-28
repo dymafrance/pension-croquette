@@ -49,6 +49,7 @@ Ces champs s'ajoutent à mesure que le site évolue. Ils peuvent manquer, surtou
 | `navigateur` | l'empreinte du navigateur de la famille, pour lui rendre sa conversation et elle seule. Une conversation sans `navigateur` reste invisible pour les familles : seule l'équipe la voit. Ne pas l'envoyer aux pages |
 | `photo` | dans un message : le nom du fichier reçu, rangé dans `donnees/fichiers/` |
 | `decision` | dans un message de la pension qui annonce une décision de l'équipe : l'`id` de la demande d'accord. La bulle ouverte sait ainsi quelles annonces elle montre déjà |
+| `voix` | dans un message : `true` s'il a été dit à voix haute. Le texte est une transcription, il peut contenir des erreurs |
 | `resume` | le résumé pour l'équipe. La page l'affiche déjà, à la place du premier message, qui ne se lit plus qu'en dépliant la conversation |
 | `tri` | la place du tri : `sujet`, `urgence`, `danger`, et le message sur lequel il porte |
 
