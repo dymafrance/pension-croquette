@@ -8,11 +8,10 @@ const dossier = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'd
 const fichierEtat = path.join(dossier, 'etat.json');
 const fichierDepart = path.join(dossier, 'depart.json');
 
-// Date du jour au format AAAA-MM-JJ, à l'heure locale.
+// Date du jour au format AAAA-MM-JJ, à l'heure de Paris : un serveur en ligne vit souvent à l'heure universelle.
+const jourDeParis = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' });
 export function aujourdhui() {
-  const d = new Date();
-  const deux = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
+  return jourDeParis.format(new Date());
 }
 
 export function ajouterJours(date, jours) {

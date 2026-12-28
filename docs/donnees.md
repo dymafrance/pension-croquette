@@ -34,6 +34,7 @@ Dans un site plus ancien, qui n'a pas la commande : ajouter le seul fichier `scr
 | `nouvelles` | nouvelles du soir envoyées aux familles : `id`, `animal`, `date`, `texte`, `photo` ; une seule par animal et par jour |
 | `conversations` | copie des conversations de la bulle, pour l'espace équipe : `id` (celui que renvoie `serveur/support.js`), `messages` (`qui` : `famille` ou `pension`, `texte`, `date`) et des champs ajoutés plus tard (voir [Les conversations](#les-conversations)) |
 | `accords` | demandes d'accord adressées à l'équipe (une annulation, un geste commercial…) : `id`, `conversation`, `demande` (le texte lu par l'équipe), `statut` (`en attente`, `accepté`, `refusé`) ; quand Croquette les crée : `sejour` (son `id`) et `geste` (`annuler`, `remise`) |
+| `acces` | mots de passe brouillés et connexions ouvertes. Jamais envoyés aux pages |
 
 Les trois dernières listes sont vides au départ, et le restent tant que Croquette n'est pas branché : elles se remplissent au fil de la formation.
 
