@@ -65,6 +65,7 @@ Le site tourne chez Cloudflare Workers, offre gratuite. Il doit continuer à mar
 - Pour essayer sur l'ordinateur : `cf dev`, avec un `.dev.vars`. Sans ce fichier, `cf dev` lit `.env`, et la vraie clé dépense.
 - Se connecter : `npx cf auth login --no-device`. La page de Cloudflare s'ouvre dans le navigateur, sans code à recopier, pendant deux minutes. Si la personne n'a pas eu le temps, le lui dire et attendre sa réponse avant de relancer.
 - Avant d'envoyer : `cf deploy --dry-run` construit tout dans `.cloudflare/output`, sans rien mettre en ligne. Y vérifier qu'il n'y a ni `.env`, ni sauvegarde, ni secret en clair.
+- `.env.production` contient la clé du site en ligne, et aussi les autres réglages de `.env` : l'agent, la skill, le modèle d'environnement, le secret des notes, le mot de passe de l'équipe. S'il en manque, les copier sans les afficher, sauf l'ancienne clé : sans eux, la bulle ne donne que le numéro de la pension.
 - Les secrets sont dans `.env.production`, jamais versionné, et partent avec `cf deploy --secrets-file .env.production`. Ne jamais l'afficher. Un `$` coupe la valeur en silence : choisir un mot de passe sans `$`. Une variable du même nom déjà présente dans le terminal passe avant le fichier.
 - Git ignore `.env*`, `.dev.vars*`, `.cloudflare/` et `.wrangler/`.
 

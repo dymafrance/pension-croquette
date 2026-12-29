@@ -35,6 +35,7 @@ Elle ne sert qu'à partir du moment où l'on branche Croquette. Elle se range da
 - **La bulle « Une question ? »**, en bas des pages des familles : c'est là que Croquette répondra. En attendant, elle donne le numéro de la pension.
 - **Les documents de la pension** (`documents/`) : règlement, tarifs, questions fréquentes.
 - **La mise en ligne** (`docs/mettre-en-ligne.md`) : les accès et l'hébergeur.
+- **Les pannes** (`docs/pannes.md`) : ce que fait le site quand OpenAI ne répond pas.
 - **Les ressources** (`ressources/`) : le règlement en PDF et les carnets de vaccination des pensionnaires, à donner à Croquette ou à envoyer dans la bulle, et des messages reçus par la pension. Voir [ressources/README.md](ressources/README.md).
 
 Pour repartir de l'état de départ : `node --run reinitialiser`. Les séjours, les notes et les conversations ajoutés depuis sont effacés.

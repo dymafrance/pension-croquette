@@ -11,6 +11,7 @@ La personne qui te parle n'est souvent pas développeuse : explique ce que tu fa
 - Ce que fait le site, ses pages et son API : [docs/le-projet.md](docs/le-projet.md).
 - Les données : [docs/donnees.md](docs/donnees.md).
 - Les accès (équipe, familles) et la mise en ligne : [docs/mettre-en-ligne.md](docs/mettre-en-ligne.md). Une étape à part, à faire seulement quand on te le demande.
+- Quand OpenAI ne répond pas (panne, plafond, crédits) : [docs/pannes.md](docs/pannes.md). Une étape à part, à faire seulement quand on te le demande.
 - Les règles de la pension (espèces, vaccins, annulation, tarifs) : `documents/`. Le code ne les contredit jamais.
 
 Règles :
