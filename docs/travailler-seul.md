@@ -78,9 +78,21 @@ Il n'envoie rien. Le bouton « Écrire les nouvelles du soir » reste.
 - Si Croquette ne répond pas, la note est gardée et la page le dit.
 - La réponse se donne le jour même.
 
+## Le bilan de la semaine
+
+- Un bouton de la page de l'équipe, jamais la bulle. Une session à part, `metadata: { travail: 'bilan' }`, petite machine, trente centimes au plus.
+- Travailler à plusieurs se règle pour cette session : `agent: { multi_agent: { enabled: true, max_concurrent_subagents: 4 } }` à côté de `agent_id`. Ne pas changer la fiche de Croquette.
+- Demander `gpt-6-luna` pour les aides : les autres modèles sont bloqués dans le projet.
+- Les aides n'ont pas les outils du site : le site joint un fichier de notes par animal, sans le nom ni l'adresse des familles. Ce sont les notes des sept derniers jours, aujourd'hui compris, des animaux présents, avec leur jour écrit en entier.
+- La consigne : Croquette partage les animaux, chaque aide ne lit que les siens, il attend toutes les réponses, puis il rassemble. Pour chaque animal, deux à quatre lignes : comment il a mangé, avec qui il s'entend, ce qui a changé, et quel jour. À la fin, « À retenir » : ce qui s'est répété. Rien d'inventé, aucun conseil vétérinaire.
+- Un PDF, au format A4, sur une page si possible.
+- Compter deux à trois minutes. La page l'annonce et relit l'état toutes les quelques secondes : la demande n'attend pas la fin. Un second clic pendant ce temps ne lance rien.
+- Le document se range dans `/workspace/outputs`. Le site le télécharge dès que Croquette a fini et le garde, réservé à l'équipe : la machine, elle, s'éteint.
+- Le webhook reçoit aussi cette session : il continue d'ignorer tout ce qui n'est pas `nouvelles`.
+
 ## Remettre en ligne
 
-- L'équipe travaille sur le site en ligne, et OpenAI n'appelle que lui. Un changement fait sur l'ordinateur ne s'y voit pas. **Après le webhook et après la question à l'équipe, remettre le site en ligne**, en suivant `docs/mettre-en-ligne.md`, dès que la personne le demande. Si elle n'en parle pas, le lui proposer à la fin.
+- L'équipe travaille sur le site en ligne, et OpenAI n'appelle que lui. Un changement fait sur l'ordinateur ne s'y voit pas. **Après le webhook, après la question à l'équipe et après le bilan, remettre le site en ligne**, en suivant `docs/mettre-en-ligne.md`, dès que la personne le demande. Si elle n'en parle pas, le lui proposer à la fin.
 - Avant : les tests du site, puis une sauvegarde des données de l'équipe. Une remise en ligne n'efface pas les données.
 - Un nouveau secret part avec la mise en ligne, sans s'afficher.
 - Le texte de la tâche du soir n'est pas dans le site, il est chez OpenAI. Quand la question à l'équipe est ajoutée, modifier aussi la tâche, après la mise en ligne. La session, elle, ne se rouvre pas pour ça : `instructions` suffit.
@@ -92,3 +104,5 @@ Il n'envoie rien. Le bouton « Écrire les nouvelles du soir » reste.
 - https://developers.openai.com/api/docs/guides/agents-api/sessions/manage
 - https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks
 - https://developers.openai.com/api/docs/guides/webhooks
+- https://developers.openai.com/api/docs/guides/agents-api/multi-agent
+- https://developers.openai.com/api/docs/guides/agents-api/environments/files
