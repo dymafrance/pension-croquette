@@ -13,6 +13,7 @@ La personne qui te parle n'est souvent pas développeuse : explique ce que tu fa
 - Les accès (équipe, familles) et la mise en ligne : [docs/mettre-en-ligne.md](docs/mettre-en-ligne.md). Une étape à part, à faire seulement quand on te le demande.
 - Quand OpenAI ne répond pas (panne, plafond, crédits) : [docs/pannes.md](docs/pannes.md). Une étape à part, à faire seulement quand on te le demande.
 - Croquette qui travaille seul (la tâche du soir) : [docs/travailler-seul.md](docs/travailler-seul.md). Une étape à part, à faire seulement quand on te le demande.
+- Tester Croquette, comparer deux modèles ou deux réglages, garder sa fiche : lire [docs/tester-croquette.md](docs/tester-croquette.md) avant.
 - Les règles de la pension (espèces, vaccins, annulation, tarifs) : `documents/`. Le code ne les contredit jamais.
 
 Règles :
