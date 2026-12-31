@@ -21,6 +21,7 @@ D'abord dans `serveur/support.js`. Le direct et la reprise d'une conversation de
 
 ## Ce que le site fait déjà
 
+- Il refuse un message de plus de 4000 signes (413), avant d'appeler `repondre()`, et la page le dit sans l'envoyer. Garder cette limite, avant tout appel à OpenAI, si la bulle ou `server.js` changent.
 - Il affiche les réponses dans la bulle. Elle attend aujourd'hui la réponse entière.
 - Dès que `branche` vaut `true`, il garde une copie de chaque échange, que l'équipe relit dans son espace.
 - Il note la décision de l'équipe avant d'appeler `decider()`. Si la fonction échoue, la demande redevient « en attente », tant que le site n'agit pas lui-même (voir « Agir dans le site »). La réponse de `decider()` s'ajoute à la copie de la conversation, mais n'apparaît pas d'elle-même dans une bulle déjà ouverte : c'est à ajouter avec les demandes d'accord (voir « Agir dans le site »).

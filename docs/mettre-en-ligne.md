@@ -27,6 +27,7 @@
 
 - Par jour : vingt messages pour un visiteur sans compte, cent pour une famille, trois conversations parlées par famille. Au-delà, le site donne le numéro de la pension.
 - La bulle et la page de l'équipe cessent d'interroger le site quand l'onglet est caché.
+- Un message, écrit ou joint à une réservation : 4000 signes au plus, refusé avant d'être compté, gardé ou envoyé. Une demande au site pèse 100 Ko au plus ; 15 Mo seulement pour un fichier de la bulle, et pour la route qui remet une sauvegarde.
 - Ces limites existent avant la mise en ligne. Elles se comptent dans les données, au jour de Paris : un serveur qui redémarre ne les remet pas à zéro.
 - Le dernier filet est le plafond de la clé, chez OpenAI.
 
