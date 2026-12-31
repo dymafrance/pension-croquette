@@ -123,9 +123,9 @@ function bulle() {
       conversation = reponse.conversation;
       attente.remove();
       ajouter(reponse.reponse, 'pension');
-    } catch {
+    } catch (erreur) {
       attente.remove();
-      ajouter("Oups, le message n'est pas passé. Réessayez dans un instant.", 'pension');
+      ajouter(erreur.statut === 413 ? erreur.message : "Oups, le message n'est pas passé. Réessayez dans un instant.", 'pension');
     }
   }
 
@@ -134,6 +134,8 @@ function bulle() {
     const champ = e.target.message;
     const message = champ.value.trim();
     if (!message) return;
+    // Trop long : rien ne part, et le texte reste dans le champ pour être raccourci.
+    if (message.length > 4000) return ajouter('Votre message est trop long : 4000 signes au plus. Raccourcissez-le, ou appelez-nous au 01 99 00 12 34.', 'pension');
     champ.value = '';
     ajouter(message, 'famille');
     envoyer('/api/support', { message });

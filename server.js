@@ -10,8 +10,12 @@ import { ouvrir, repondre, joindre, decider } from './serveur/support.js';
 
 const racine = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-// 15 Mo : assez pour une photo de téléphone envoyée dans la bulle (encodée, elle grossit d'un tiers).
-app.use(express.json({ limit: '15mb' }));
+// 15 Mo pour un fichier de la bulle (encodé, il grossit d'un tiers). 100 Ko pour tout le reste.
+const petit = express.json({ limit: '100kb' }), grand = express.json({ limit: '15mb' });
+app.use((req, res, next) => (/^\/api\/support\/fichier\/?$/i.test(req.path) ? grand : petit)(req, res, next));
+// Un texte reçu d'une page se mesure avant tout le reste.
+const tropLong = 'Votre message est trop long : 4000 signes au plus. Raccourcissez-le, ou appelez-nous au 01 99 00 12 34.';
+const depasse = (texte, signes) => texte != null && (typeof texte !== 'string' || texte.length > signes);
 app.use(express.static(path.join(racine, 'public'), { extensions: ['html'] }));
 // Les documents de la pension (règlement, tarifs, foire aux questions), lisibles par tous.
 app.use('/documents', express.static(path.join(racine, 'documents')));
@@ -84,6 +88,9 @@ app.get('/api/places-libres', (req, res) => {
 app.post('/api/reservations', (req, res) => {
   const etat = lire();
   const { famille: idFamille, nouvelleFamille, animal: idAnimal, nouvelAnimal, du, au, message } = req.body;
+  if (depasse(message, 4000)) return res.status(413).json({ erreur: tropLong });
+  if ([nouvelleFamille?.contact, nouvelleFamille?.email, nouvelAnimal?.nom, nouvelAnimal?.race].some((t) => depasse(t, 300)))
+    return res.status(413).json({ erreur: 'Un nom ou une adresse est trop long : 300 signes au plus.' });
   if (!du || !au || du >= au) return res.status(400).json({ erreur: 'Dates invalides.' });
   if (du < aujourdhui()) return res.status(400).json({ erreur: "La date d'arrivée est déjà passée." });
 
@@ -270,7 +277,8 @@ app.post('/api/support/ouverture', async (req, res) => res.json(await ouvrir()))
 
 app.post('/api/support', async (req, res) => {
   const { conversation, message } = req.body;
-  if (!message?.trim()) return res.status(400).json({ erreur: 'Message vide' });
+  if (typeof message !== 'string' || !message.trim()) return res.status(400).json({ erreur: 'Message vide' });
+  if (message.trim().length > 4000) return res.status(413).json({ erreur: tropLong });
   const resultat = await repondre({ conversation, message: message.trim() });
   garderEchange(resultat, message.trim());
   res.json(resultat);
@@ -279,7 +287,8 @@ app.post('/api/support', async (req, res) => {
 // Une photo ou un PDF envoyé dans la bulle : enregistré dans donnees/fichiers/, puis confié à joindre().
 const TYPES_ACCEPTES = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'application/pdf': '.pdf' };
 app.post('/api/support/fichier', async (req, res) => {
-  const { conversation, nom, type, contenu } = req.body;
+  const { conversation, type, contenu } = req.body;
+  const nom = String(req.body.nom ?? '').slice(0, 300);
   if (!TYPES_ACCEPTES[type] || !contenu) return res.status(400).json({ erreur: 'Envoyez une photo (JPG, PNG, WebP) ou un PDF.' });
   const dossier = path.join(racine, 'donnees', 'fichiers');
   fs.mkdirSync(dossier, { recursive: true });
@@ -290,6 +299,13 @@ app.post('/api/support/fichier', async (req, res) => {
   const resultat = await joindre({ conversation, fichier });
   garderEchange(resultat, `📎 ${fichier.nom}`);
   res.json(resultat);
+});
+
+// Un envoi trop lourd ou illisible : une phrase, jamais le détail de l'erreur.
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (!(err.status < 500)) console.error(err);
+  res.status(err.status || 500).json({ erreur: err.status === 413 ? 'Votre envoi est trop long.' : 'Demande impossible.' });
 });
 
 const port = Number(process.env.PORT) || 3000;
