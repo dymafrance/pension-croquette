@@ -12,29 +12,24 @@ Remet le site dans son état de départ : les séjours en cours, les demandes, l
 
 Pour retirer seulement des messages d'essai, ne pas s'en servir : les vraies conversations partiraient avec. Marquer ces messages quand on les ajoute (`importe: true`, par exemple), puis n'enlever de `conversations` que ceux qui portent cette marque.
 
-## Rajeunir les séjours
-
-```bash
-node --run rajeunir
-```
-
-Les dates sont fixées au premier lancement : au bout d'une semaine, plus personne n'est au jardin. Cette commande remet dans le présent les séjours de départ et leurs notes : les pensionnaires présents, la demande de Rocky (si l'équipe n'y a pas encore répondu), la semaine où les chiens sont complets. Elle évite les séjours ajoutés depuis, quitte à décaler les siens de quelques jours, et ne touche à rien d'autre : ni conversations, ni familles et leur mémoire, ni accords, ni nouvelles. L'état d'avant est copié dans `donnees/etat-avant-….json`. La relancer le même jour ne change rien, et le site peut rester ouvert : recharger la page suffit.
-
-Dans un site plus ancien, qui n'a pas la commande : ajouter le seul fichier `scripts/rajeunir.js` du dépôt public, puis `node scripts/rajeunir.js`.
-
 ## Ce que contient `etat.json`
 
 | Clé | Contenu |
 | --- | --- |
 | `pension` | nom, téléphone, équipe, capacité (`chien`, `chat`), horaires |
-| `familles` | `id`, `nom`, `contact`, `email` ; la famille `autres` (cachée) regroupe les pensionnaires sans histoire |
+| `familles` | `id`, `nom`, `contact`, `email`, `telephone` (peut manquer ; réservé à la page de l’équipe) ; la famille `autres` (cachée) regroupe les pensionnaires sans histoire |
 | `animaux` | `id`, `nom`, `espece` (`chien` ou `chat`), `race`, `age`, `poids`, `famille`, `photo`, `carnet` (`vérifié` ou `à envoyer`), `presentation` |
 | `sejours` | `id`, `animal`, `du`, `au` (jour du départ, non compté comme nuit), `statut` (`en attente`, `confirmé`, `refusé`, `annulé`, `terminé`) |
 | `notes` | notes de l'équipe sur la journée d'un animal : `animal`, `date`, `auteur`, `texte`, `photo` |
 | `nouvelles` | nouvelles du soir envoyées aux familles : `id`, `animal`, `date`, `texte`, `photo` ; une seule par animal et par jour |
+| `soiree` | Dernière préparation interne de l’équipe, avec la date, la session Croquette et les brouillons ou alertes. Les corrections restent dans la page jusqu’à l’envoi individuel. |
 | `conversations` | copie des conversations de la bulle, pour l'espace équipe : `id` (celui que renvoie `serveur/support.js`), `messages` (`qui` : `famille` ou `pension`, `texte`, `date`) et des champs ajoutés plus tard (voir [Les conversations](#les-conversations)) |
 | `accords` | demandes d'accord adressées à l'équipe (une annulation, un geste commercial…) : `id`, `conversation`, `demande` (le texte lu par l'équipe), `statut` (`en attente`, `accepté`, `refusé`) ; quand Croquette les crée : `sejour` (son `id`) et `geste` (`annuler`, `remise`) |
 | `acces` | mots de passe brouillés et connexions ouvertes. Jamais envoyés aux pages |
+
+La mémoire de Croquette est créée au premier message après sélection dans « Mon espace ». Seul le serveur utilise le champ `memoire` de la famille. Deux appareils partagent les notes de cette famille, chacun garde son propre fil. Le champ `famille` de la conversation complète `navigateur`. Sans sélection, la bulle retrouve le fil sans famille, y compris les anciens échanges, et ne consulte aucune mémoire. La réinitialisation oublie les identifiants locaux mais ne supprime pas les notes chez OpenAI.
+
+Le sélecteur de démonstration ne vérifie pas l’identité. Avant une mise en ligne, il faudra authentifier les familles et protéger aussi l’espace équipe et ses routes.
 
 Les trois dernières listes sont vides au départ, et le restent tant que Croquette n'est pas branché : elles se remplissent au fil de la formation.
 
@@ -50,11 +45,28 @@ Ces champs s'ajoutent à mesure que le site évolue. Ils peuvent manquer, surtou
 | `navigateur` | l'empreinte du navigateur de la famille, pour lui rendre sa conversation et elle seule. Une conversation sans `navigateur` reste invisible pour les familles : seule l'équipe la voit. Ne pas l'envoyer aux pages |
 | `photo` | dans un message : le nom du fichier reçu, rangé dans `donnees/fichiers/` |
 | `decision` | dans un message de la pension qui annonce une décision de l'équipe : l'`id` de la demande d'accord. La bulle ouverte sait ainsi quelles annonces elle montre déjà |
+| `filtre` | `menace` ou `detresse` sur le message arrêté et la réponse fixe, exclus du tri, du résumé et de l’historique envoyé à Croquette. `panne` sur un message passé sans vérification. |
 | `voix` | dans un message : `true` s'il a été dit à voix haute. Le texte est une transcription, il peut contenir des erreurs |
 | `resume` | le résumé pour l'équipe. La page l'affiche déjà, à la place du premier message, qui ne se lit plus qu'en dépliant la conversation |
 | `tri` | la place du tri : `sujet`, `urgence`, `danger`, et le message sur lequel il porte |
 
 `GET /api/conversations` peut ne rendre que les champs qu'elle nomme. Un champ ajouté dans les données n'arrive sur la page de l'équipe que si cette route le laisse passer.
+
+### Effacer une conversation
+
+Dans **Espace équipe → Conversations**, ouvrir le fil, choisir **Effacer du site** puis confirmer. Attendre la fin d’une réponse ou d’un appel en cours. L’effacement fonctionne sans contacter OpenAI.
+
+Les nouveaux fils de la bulle, écrits ou parlés, portent `effacementAuto: true`. Une fois par jour au premier passage, le site retire ceux dont tous les messages datent d’au moins 30 jours. Les conversations antérieures au réglage restent hors de ce traitement, même si la famille y répond.
+
+Le site retire les messages, le résumé, le tri, les photos et les PDF liés. Les anciens PDF sans référence restent dans les fichiers. Les accords gardent la famille et la décision, avec la mention « conversation effacée » à la place du texte rapporté. La fiche, les séjours, les factures et les sauvegardes déjà téléchargées restent. Pour une demande encore en attente, prévenir directement la famille une fois la décision prise.
+
+La rubrique **Après un effacement** indique le jour, la famille si elle est connue et les numéros OpenAI disponibles, sans texte. Les numéros perdus avant ce réglage ne sont pas récupérables ici. Le solde du jour reste disponible jusqu’au lendemain. La prochaine conversation démarre sans renvoyer les anciens messages. OpenAI conserve sa copie et ses notes de mémoire. Le site ne demande aucune suppression et ne fixe aucune expiration chez OpenAI.
+
+### Tri des messages
+
+Chaque nouveau message de famille enregistré reçoit son propre `tri`. La conversation reprend celui du dernier message de la famille, avec son indice dans `tri.message` (à partir de zéro). Le site arrondit la note au niveau le plus proche. À partir de 30 % de probabilité de danger, « tout de suite » prime sur la note. Les messages sans niveau apparaissent après « dans l'heure » et avant « aujourd'hui ». À priorité égale, le plus récent passe devant.
+
+Les trois questions sont dans `serveur/questions-tri.js`. Pour importer la journée d'essai, lancer `node scripts/importer-journee.js` à la racine du site. Les treize conversations portent `importe: true` et une source numérotée. Relancer cette commande reprend le tri manquant ou manuel sans ajouter de doubles. Aucun appel à Croquette et aucun résumé automatique pour ces messages.
 
 ## Les pensionnaires de départ
 

@@ -7,11 +7,11 @@
     "horaires": "Arrivées et départs du lundi au samedi, de 9 h à 12 h et de 16 h à 19 h"
   },
   "familles": [
-    { "id": "martin", "nom": "Famille Martin", "contact": "Claire Martin", "email": "claire.martin@example.com" },
-    { "id": "benali", "nom": "Famille Benali", "contact": "Yasmine Benali", "email": "yasmine.benali@example.com" },
-    { "id": "lefevre", "nom": "Famille Lefèvre", "contact": "Thomas Lefèvre", "email": "thomas.lefevre@example.com" },
-    { "id": "garnier", "nom": "Famille Garnier", "contact": "Sophie Garnier", "email": "sophie.garnier@example.com" },
-    { "id": "roux", "nom": "Famille Roux", "contact": "Hugo Roux", "email": "hugo.roux@example.com" },
+    { "id": "martin", "nom": "Famille Martin", "contact": "Claire Martin", "email": "claire.martin@example.com", "telephone": "01 99 00 10 01" },
+    { "id": "benali", "nom": "Famille Benali", "contact": "Yasmine Benali", "email": "yasmine.benali@example.com", "telephone": "01 99 00 10 02" },
+    { "id": "lefevre", "nom": "Famille Lefèvre", "contact": "Thomas Lefèvre", "email": "thomas.lefevre@example.com", "telephone": "01 99 00 10 03" },
+    { "id": "garnier", "nom": "Famille Garnier", "contact": "Sophie Garnier", "email": "sophie.garnier@example.com", "telephone": "01 99 00 10 04" },
+    { "id": "roux", "nom": "Famille Roux", "contact": "Hugo Roux", "email": "hugo.roux@example.com", "telephone": "01 99 00 10 05" },
     { "id": "autres", "nom": "Autres familles", "contact": "", "email": "", "cachee": true }
   ],
   "animaux": [

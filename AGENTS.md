@@ -10,11 +10,10 @@ La personne qui te parle n'est souvent pas développeuse : explique ce que tu fa
 - Remettre les données de départ : `node --run reinitialiser`. Tout ce qui a été ajouté est effacé, conversations comprises : ne pas s'en servir pour retirer quelques messages d'essai (voir [docs/donnees.md](docs/donnees.md)).
 - Ce que fait le site, ses pages et son API : [docs/le-projet.md](docs/le-projet.md).
 - Les données : [docs/donnees.md](docs/donnees.md).
-- Les accès (équipe, familles) et la mise en ligne : [docs/mettre-en-ligne.md](docs/mettre-en-ligne.md). Une étape à part, à faire seulement quand on te le demande.
-- Quand OpenAI ne répond pas (panne, plafond, crédits) : [docs/pannes.md](docs/pannes.md). Une étape à part, à faire seulement quand on te le demande.
-- Croquette qui travaille seul (la tâche du soir) : [docs/travailler-seul.md](docs/travailler-seul.md). Une étape à part, à faire seulement quand on te le demande.
+- Les accès (équipe, familles), l'hébergeur et les pannes : [docs/mettre-en-ligne.md](docs/mettre-en-ligne.md).
+- Ce que Croquette fait seul (la tâche du soir, le webhook, les questions à l'équipe, le bilan) : [docs/travailler-seul.md](docs/travailler-seul.md).
 - Tester Croquette, comparer deux modèles ou deux réglages, garder sa fiche : lire [docs/tester-croquette.md](docs/tester-croquette.md) avant.
-- Protéger la pension (fausse identité, messages méchants, limites, effacement des conversations) : lire [docs/proteger-croquette.md](docs/proteger-croquette.md) avant. Une étape à part, à faire seulement quand on te le demande.
+- Protéger la pension (fausse identité, messages méchants, limites, effacement) : [docs/proteger-croquette.md](docs/proteger-croquette.md).
 - Les règles de la pension (espèces, vaccins, annulation, tarifs) : `documents/`. Le code ne les contredit jamais.
 
 Règles :

@@ -1,5 +1,6 @@
 # Mettre la pension en ligne
 
+
 ## Avant : qui entre où
 
 - Le serveur vérifie, à chaque demande. Cacher un bouton ne suffit pas.
@@ -22,12 +23,12 @@
 | Une famille connectée | la sienne, et elle seule : `GET /api/familles/:id`, réserver, sa mémoire, ses fichiers, la voix |
 | L'équipe connectée | tout l'espace équipe, page comprise : `/equipe` et `/equipe.html`, `GET /api/familles`, `/api/sejours`, `/api/planning`, `/api/presents`, `/api/conversations`, `/api/accords`, `/api/archives`, `/api/equipe/…`, `GET /api/nouvelles`, `POST /api/notes`, `POST /api/nouvelles`, et tous les `PATCH` |
 | Un programme avec son secret | `GET /api/notes`, inchangée |
+| OpenAI, avec sa signature | `POST /api/openai/evenements` |
 
 ## Des limites simples
 
-- Par jour : vingt messages pour un visiteur sans compte, cent pour une famille, trois conversations parlées par famille. Au-delà, le site donne le numéro de la pension.
+- Par jour : 200 messages en tout pour les visiteurs sans compte (20 au plus par adresse IP, messages arrêtés compris, remise à zéro à minuit à Paris), cent pour une famille, trois conversations parlées par famille. Au-delà, le site donne le numéro de la pension.
 - La bulle et la page de l'équipe cessent d'interroger le site quand l'onglet est caché.
-- Un message, écrit ou joint à une réservation : 4000 signes au plus, refusé avant d'être compté, gardé ou envoyé. Une demande au site pèse 100 Ko au plus ; 15 Mo seulement pour un fichier de la bulle, et pour la route qui remet une sauvegarde.
 - Ces limites existent avant la mise en ligne. Elles se comptent dans les données, au jour de Paris : un serveur qui redémarre ne les remet pas à zéro.
 - Le dernier filet est le plafond de la clé, chez OpenAI.
 
@@ -66,9 +67,17 @@ Le site tourne chez Cloudflare Workers, offre gratuite. Il doit continuer à mar
 - Pour essayer sur l'ordinateur : `cf dev`, avec un `.dev.vars`. Sans ce fichier, `cf dev` lit `.env`, et la vraie clé dépense.
 - Se connecter : `npx cf auth login --no-device`. La page de Cloudflare s'ouvre dans le navigateur, sans code à recopier, pendant deux minutes. Si la personne n'a pas eu le temps, le lui dire et attendre sa réponse avant de relancer.
 - Avant d'envoyer : `cf deploy --dry-run` construit tout dans `.cloudflare/output`, sans rien mettre en ligne. Y vérifier qu'il n'y a ni `.env`, ni sauvegarde, ni secret en clair.
-- `.env.production` contient la clé du site en ligne, et aussi les autres réglages de `.env` : l'agent, la skill, le modèle d'environnement, le secret des notes, le mot de passe de l'équipe. S'il en manque, les copier sans les afficher, sauf l'ancienne clé : sans eux, la bulle ne donne que le numéro de la pension.
 - Les secrets sont dans `.env.production`, jamais versionné, et partent avec `cf deploy --secrets-file .env.production`. Ne jamais l'afficher. Un `$` coupe la valeur en silence : choisir un mot de passe sans `$`. Une variable du même nom déjà présente dans le terminal passe avant le fichier.
 - Git ignore `.env*`, `.dev.vars*`, `.cloudflare/` et `.wrangler/`.
+
+## Quand OpenAI ne répond pas
+
+- Avant de réessayer, relire la session : ce qui a déjà été fait ne se refait pas. Ne jamais relancer à l'aveugle une demande de séjour, une annulation, ni l'ouverture d'une session.
+- Une réponse coupée après une demande de séjour : la demande est partie. Le dire à la famille, au lieu de seulement s'excuser.
+- Ça passera (trop de demandes, surcharge, panne) : deux nouveaux essais au plus, en suivant l'attente demandée par OpenAI (`Retry-After`). La bulle dit qu'elle patiente.
+- Ça ne passera pas (plafond, crédits, clé, droit) : aucun nouvel essai. Donner le numéro de la pension, écrire la raison dans le journal du serveur, sans le message de la famille.
+- Le paquet `openai` réessaie deux fois tout seul, même sur un plafond : le tri et les résumés aussi doivent suivre ces règles (`maxRetries: 0`).
+- Une conversation arrêtée par son budget se rouvre le lendemain, à l'heure de Paris, dans une session neuve. L'ancienne reste lisible par l'équipe.
 
 ## Les pages officielles
 
@@ -77,3 +86,4 @@ Le site tourne chez Cloudflare Workers, offre gratuite. Il doit continuer à mar
 - Les données en Europe : https://developers.cloudflare.com/durable-objects/reference/data-location/
 - L'outil `cf` et ses fichiers : https://developers.cloudflare.com/cf/projects/
 - La liaison par `fetch` : https://developers.cloudflare.com/workers/examples/websockets/
+- Les erreurs de l'API des agents : https://developers.openai.com/api/docs/guides/agents-api/errors

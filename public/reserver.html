@@ -21,14 +21,15 @@
 
       <form class="carte formulaire" id="reservation">
         <div class="rangee">
-          <label>Vous êtes
-            <select name="famille" id="famille"><option value="">Une nouvelle famille</option></select>
-          </label>
+          <p id="famille">Déjà client ? <a href="/mon-espace">Connectez-vous</a> avant de réserver.</p>
           <label id="champ-contact">Votre nom
             <input name="contact" placeholder="Prénom Nom">
           </label>
           <label id="champ-email">Votre e-mail
             <input name="email" type="email" placeholder="vous@exemple.fr">
+          </label>
+          <label id="champ-telephone">Votre téléphone
+            <input name="telephone" type="tel" autocomplete="tel" placeholder="Pour vous rappeler">
           </label>
         </div>
         <div class="rangee">

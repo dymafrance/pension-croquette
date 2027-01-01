@@ -31,7 +31,7 @@
 - La dépense d'une session (`spend_control.consumed`) est arrondie au centime inférieur : elle affiche zéro pour un message de Luna. Calculer d'après les jetons (`usage` de la session) et les prix du jour.
 - **Les jetons arrivent après coup** : `usage` est vide si on relit la session aussitôt, et plein moins de deux minutes plus tard. Écrire d'abord le tableau, attendre deux minutes, relire une fois les sessions vides, puis compléter la dépense. S'il en manque encore, le dire, ne pas écrire zéro.
 - **Avant la première série payante de chaque demande** : essayer le programme sans rien envoyer, dire en quelques mots ce qui est prévu, combien de conversations partent et le prix, puis s'arrêter et attendre le oui de la personne, même pour une petite série. Ce oui se demande dans la conversation, pas dans le programme.
-- Les options gardent toujours les mêmes noms : `--a-blanc` (n'envoie rien, dit combien de conversations et le prix), `--messages 1-10,16`, `--passages 1`, `--modele gpt-…`, `--agent agent_…`. Sans option : les vingt messages, trois passages, l'agent du site.
+- Les options gardent toujours les mêmes noms : `--a-blanc` (n'envoie rien, dit combien de conversations et le prix), `--messages 1-10,16`, `--passages 1`, `--modele gpt-…`, `--agent agent_…`. Sans option : les messages 1 à 21 et 23 (le 22 exige deux envois), trois passages, l'agent du site.
 
 ## Vérifier, puis noter
 
