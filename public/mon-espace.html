@@ -16,11 +16,26 @@
   <main class="conteneur">
     <section class="section">
       <h1>Mon <span class="feutre">espace</span></h1>
-      <div class="choix-famille">
-        <label for="famille">Je suis</label>
-        <select id="famille"></select>
-        <span class="petit discret">Pas de mot de passe : c'est un site de démonstration.</span>
-      </div>
+      <form method="post" id="connexion" class="carte formulaire acces masque">
+        <p>Utilisez les accès remis par l’équipe. Si vous les avez oubliés, appelez le 01 99 00 12 34.</p>
+        <label>Identifiant de la famille<input name="identifiant" autocomplete="username" autocapitalize="none" required></label>
+        <label>Mot de passe<input name="motDePasse" type="password" autocomplete="current-password" required></label>
+        <button class="bouton">Se connecter</button>
+        <div role="alert"></div>
+      </form>
+    </section>
+    <div id="dossier" class="masque">
+    <section>
+      <h2 id="nom-famille"></h2>
+      <details class="acces">
+        <summary>Changer mon mot de passe</summary>
+        <form method="post" id="modifier" class="carte formulaire">
+          <label>Mot de passe actuel<input name="actuel" type="password" autocomplete="current-password" required></label>
+          <label>Nouveau mot de passe (12 caractères minimum)<input name="nouveauMot" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+          <button class="bouton">Enregistrer</button>
+          <div role="status"></div>
+        </form>
+      </details>
 
       <div class="titre-section"><img src="/images/emoji/paw_prints.png" alt=""><h2>Mes compagnons</h2></div>
       <div class="grille compagnons" id="animaux"></div>
@@ -36,6 +51,7 @@
         <div id="nouvelles"></div>
       </article>
     </section>
+    </div>
   </main>
 
   <footer id="pied" class="pied"></footer>

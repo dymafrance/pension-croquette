@@ -7,8 +7,9 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "rajeunir": "node scripts/rajeunir.js",
-    "reinitialiser": "node scripts/reinitialiser.js"
+    "essais": "node essais/lancer.js",
+    "reinitialiser": "node scripts/reinitialiser.js",
+    "rajeunir": "node scripts/rajeunir.js"
   },
   "engines": {
     "node": ">=22.9"
@@ -16,6 +17,12 @@
   "dependencies": {
     "express": "^5.1.0",
     "openai": "^7.82.1",
+    "sharp": "^0.35.6",
+    "ws": "^8.23.4",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0",
+    "wrangler": "^4.177.0"
   }
 }

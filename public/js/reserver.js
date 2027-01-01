@@ -1,13 +1,12 @@
 // Page Réserver : vérifier les places, puis envoyer une demande de séjour.
-import { api, echapper, jourCourt } from './commun.js';
+import { session, api, echapper, jourCourt } from './commun.js';
 
 const formulaire = document.querySelector('#reservation');
 const choixFamille = document.querySelector('#famille');
 const choixAnimal = document.querySelector('#animal');
 const retour = document.querySelector('#retour');
-const familles = await api('/api/familles');
-
-choixFamille.insertAdjacentHTML('beforeend', familles.map((f) => `<option value="${echapper(f.id)}">${echapper(f.nom)}</option>`).join(''));
+const famille = session.famille ? await api('/api/familles/' + encodeURIComponent(session.famille)) : null;
+if (famille) choixFamille.textContent = session.nom;
 
 function afficher(texte, genre) {
   retour.textContent = texte;
@@ -15,9 +14,9 @@ function afficher(texte, genre) {
 }
 
 function majChamps() {
-  const famille = familles.find((f) => f.id === choixFamille.value);
   document.querySelector('#champ-contact').classList.toggle('masque', !!famille);
   document.querySelector('#champ-email').classList.toggle('masque', !!famille);
+  document.querySelector('#champ-telephone').classList.toggle('masque', !!famille);
   choixAnimal.innerHTML =
     '<option value="">Un nouveau pensionnaire</option>' +
     (famille?.animaux || []).map((a) => `<option value="${echapper(a.id)}">${echapper(a.nom)}</option>`).join('');
@@ -29,7 +28,6 @@ function majAnimal() {
 }
 
 function espece() {
-  const famille = familles.find((f) => f.id === choixFamille.value);
   return famille?.animaux.find((a) => a.id === choixAnimal.value)?.espece || formulaire.espece.value;
 }
 
@@ -38,7 +36,6 @@ function messageComplet(nuits) {
   return `C'est complet pour les ${espece()}s certaines nuits (${jours}${nuits.length > 3 ? '…' : ''}). Essayez d'autres dates !`;
 }
 
-choixFamille.addEventListener('change', majChamps);
 choixAnimal.addEventListener('change', majAnimal);
 
 document.querySelector('#verifier').addEventListener('click', async () => {
@@ -57,8 +54,8 @@ formulaire.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = formulaire;
   const corps = {
-    famille: f.famille.value || null,
-    nouvelleFamille: f.famille.value ? null : { contact: f.contact.value.trim(), email: f.email.value.trim() },
+    famille: session.famille,
+    nouvelleFamille: famille ? null : { contact: f.contact.value.trim(), email: f.email.value.trim(), telephone: f.telephone.value.trim() },
     animal: f.animal.value || null,
     nouvelAnimal: f.animal.value ? null : { nom: f.nom.value.trim(), espece: f.espece.value, race: f.race.value.trim() },
     du: f.du.value,

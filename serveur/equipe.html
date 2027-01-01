@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace équipe · Pension Croquette</title>
+  <link rel="icon" href="/images/emoji/paw_prints.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="equipe" data-bulle="non">
+  <header id="entete" class="entete"></header>
+
+  <main class="conteneur">
+    <section class="section">
+      <h1>Bonjour <span class="feutre">Léa et Malik</span> !</h1>
+      <p class="discret" id="resume"></p>
+      <p><a href="#nouvelles">Nouvelles du soir</a> · <a href="#bilan">Bilan de la semaine</a> · <a href="#memoires">Accès et mémoire des familles</a> · <a href="#archives">Consulter les anciens e-mails</a></p>
+
+      <div class="tableau-bord">
+        <article class="carte large">
+          <div class="titre-section"><img src="/images/emoji/spiral_calendar.png" alt=""><h2>Les deux prochaines semaines</h2></div>
+          <div class="planning-defile"><table class="planning" id="planning"></table></div>
+        </article>
+
+        <article class="carte">
+          <div class="titre-section"><img src="/images/emoji/house.png" alt=""><h2>Au jardin aujourd'hui</h2></div>
+          <div id="presents"></div>
+        </article>
+
+        <article class="carte">
+          <div class="titre-section"><img src="/images/emoji/envelope.png" alt=""><h2>Demandes de séjour</h2></div>
+          <div id="demandes"></div>
+        </article>
+
+        <article class="carte menthe">
+          <div class="titre-section"><img src="/images/emoji/camera_with_flash.png" alt=""><h2>Les notes du jour</h2></div>
+          <p class="petit discret">Elles servent à écrire les <a href="#nouvelles">nouvelles du soir</a> des familles.</p>
+          <form class="formulaire" id="note">
+            <div class="rangee">
+              <label>Pensionnaire <select name="animal" id="choix-present"></select></label>
+              <label>Par <select name="auteur"><option>Léa</option><option>Malik</option></select></label>
+            </div>
+            <label>Ce qu'il a fait aujourd'hui <textarea name="texte" placeholder="Jeux, repas, siestes, copains…"></textarea></label>
+            <div><button class="bouton menthe petit" type="submit">Ajouter la note</button></div>
+          </form>
+        </article>
+
+        <article class="carte">
+          <div class="titre-section"><img src="/images/emoji/speech_balloon.png" alt=""><h2>Conversations</h2></div>
+          <p class="petit discret">Après 30 jours sans message, le site efface les nouvelles conversations à la première visite du jour. Les anciennes restent jusqu’à votre décision.</p>
+          <div id="conversations"></div>
+          <details class="conversation">
+            <summary>Après un effacement · Numéros OpenAI</summary>
+            <p class="petit">La fiche famille, les séjours, les factures, les accords et les sauvegardes déjà téléchargées restent. Prévenez la famille directement pour une décision en attente.</p>
+            <p class="petit">OpenAI conserve sa copie des échanges, photos transmises comprises, et les notes de Croquette. Des journaux peuvent subsister jusqu’à 30 jours.</p>
+            <p class="petit">Les anciens PDF sans lien avec un message restent sur le site. Les numéros OpenAI déjà perdus lors d’une panne ne peuvent pas être retrouvés ici.</p>
+            <div id="effacements" class="petit"></div>
+          </details>
+          <div class="titre-section" style="margin-top: 22px"><img src="/images/emoji/handshake.png" alt=""><h2>Demandes d'accord</h2></div>
+          <div id="accords"></div>
+        </article>
+        <article class="carte large" id="nouvelles">
+          <div class="titre-section"><img src="/images/emoji/crescent_moon.png" alt=""><h2>Les nouvelles du soir</h2></div>
+          <p>Les brouillons apparaissent automatiquement. Relisez et corrigez chaque mot avant de l’envoyer. Les alertes restent dans l’espace équipe.</p>
+          <button type="button" class="bouton menthe" id="preparer">Écrire les nouvelles du soir</button>
+          <p id="suivi-soir" role="status" class="petit discret"></p>
+          <div id="brouillons"></div>
+        </article>
+        <article class="carte large" id="bilan">
+          <div class="titre-section"><img src="/images/emoji/spiral_calendar.png" alt=""><h2>Bilan de la semaine</h2></div>
+          <p>Repas, copains et changements pour chaque animal présent, d’après les sept derniers jours, aujourd’hui compris. Le PDF reste réservé à l’équipe.</p>
+          <button type="button" class="bouton menthe" id="preparer-bilan" disabled>Préparer le bilan</button>
+          <p id="suivi-bilan" role="status" class="petit discret">Comptez 2 à 3 minutes.</p>
+          <a hidden id="pdf-bilan" href="/api/equipe/bilan/pdf" download></a>
+        </article>
+        <article class="carte large" id="memoires">
+          <div class="titre-section"><img src="/images/emoji/paw_prints.png" alt=""><h2>Accès et mémoire des familles</h2></div>
+          <p class="petit discret">Ouvrez une fiche pour remettre un accès ou lire les notes de Croquette. Pensez à confirmer les allergies et les intolérances à chaque séjour.</p>
+          <div id="memoires-familles">Chargement des familles…</div>
+        </article>
+        <article class="carte large" id="archives">
+          <div class="titre-section"><img src="/images/emoji/envelope.png" alt=""><h2>Anciens e-mails</h2></div>
+          <div class="archives-outils">
+            <p id="archives-bilan" role="status">Chargement des fiches…</p>
+            <button type="button" class="bouton doux petit" id="archives-verifier">Vérifier sur OpenAI</button>
+          </div>
+          <p id="archives-info" class="petit discret" role="status"></p>
+          <label>Rechercher dans les fiches
+            <input id="archives-recherche" type="search" placeholder="Famille, animal, date ou numéro">
+          </label>
+          <p id="archives-resultats" class="petit discret" aria-live="polite"></p>
+          <div class="archives-defile" tabindex="0" role="region" aria-label="Fiches des anciens e-mails">
+            <table aria-label="Informations extraites des e-mails">
+              <thead><tr><th>N°</th><th>Famille</th><th>Animal</th><th>Arrivée</th><th>Départ</th></tr></thead>
+              <tbody id="archives-lignes"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+    <details>
+      <summary>Sauvegarde de la pension</summary>
+      <p>Le fichier contient les données privées des familles. Gardez-le en lieu sûr.</p>
+      <button id="sauver" type="button">Télécharger la sauvegarde</button>
+      <label id="restauration" hidden>Restaurer une sauvegarde <input type="file" accept=".json" id="restaurer"></label>
+      <p role="status" id="suivi-copie"></p>
+    </details>
+    <script type="module" src="/js/sauvegarde.js"></script>
+  </main>
+
+  <footer id="pied" class="pied"></footer>
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/equipe.js"></script>
+  <script type="module" src="/js/nouvelles.js"></script>
+  <script type="module" src="/js/bilan.js"></script>
+</body>
+</html>

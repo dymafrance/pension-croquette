@@ -1,10 +1,5 @@
 // Mon espace : les animaux, les séjours et les nouvelles du soir d'une famille.
-import { api, echapper, emoji, periode, jourCourt } from './commun.js';
-
-const choix = document.querySelector('#famille');
-const familles = await api('/api/familles');
-choix.innerHTML = familles.map((f) => `<option value="${echapper(f.id)}">${echapper(f.nom)}</option>`).join('');
-choix.value = sessionStorage.getItem('famille') || familles[0].id;
+import { session, api, echapper, emoji, periode, jourCourt } from './commun.js';
 
 const STATUTS = {
   'confirmé': ['ok', '✅ Confirmé'],
@@ -21,8 +16,9 @@ function portrait(a) {
 }
 
 async function afficher() {
-  sessionStorage.setItem('famille', choix.value);
-  const { animaux, sejours, nouvelles } = await api(`/api/familles/${choix.value}`);
+  const { animaux, sejours, nouvelles } = await api('/api/familles/' + encodeURIComponent(session.famille));
+  document.querySelector('#nom-famille').textContent = session.nom;
+  document.querySelector('#dossier').classList.remove('masque');
 
   document.querySelector('#animaux').innerHTML = animaux
     .map(
@@ -56,5 +52,17 @@ async function afficher() {
     : `<div class="vide"><img src="${emoji('crescent_moon')}" alt="">Pendant un séjour, un petit mot et une photo arrivent ici chaque soir.</div>`;
 }
 
-choix.addEventListener('change', afficher);
-afficher();
+if (session.famille) await afficher();
+
+const modifier = document.querySelector('#modifier');
+modifier.onsubmit = async e => {
+  e.preventDefault();
+  const retour = modifier.querySelector('[role=status]');
+  try {
+    await api('/api/mot-de-passe', { method: 'POST', body: Object.fromEntries(new FormData(modifier)) });
+    modifier.reset();
+    retour.textContent = 'Mot de passe modifié. Les autres appareils ont été déconnectés.';
+  } catch (err) {
+    retour.textContent = err.message;
+  }
+};
